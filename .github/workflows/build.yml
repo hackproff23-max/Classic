@@ -16,6 +16,13 @@ jobs:
           distribution: temurin
           java-version: '17'
 
+      - name: Compilar shim de shaders (NDK)
+        run: |
+          NDK=${ANDROID_NDK_HOME:-$ANDROID_NDK_LATEST_HOME}
+          CC=$NDK/toolchains/llvm/prebuilt/linux-x86_64/bin/armv7a-linux-androideabi21-clang
+          $CC -shared -fPIC -O2 -Wall -o libcbshader.so shim/cbshader.c -llog -ldl
+          cp libcbshader.so CLASSICBOY-SOURCE/APKTOOL/lib/armeabi-v7a/libcbshader.so
+
       - name: Baixar apktool
         run: wget -q https://github.com/iBotPeaches/Apktool/releases/download/v2.9.3/apktool_2.9.3.jar -O apktool.jar
 

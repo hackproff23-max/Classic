@@ -208,6 +208,14 @@
 
     invoke-super {p0, p1}, Lcom/portableandroid/classicboy/AppClassicboy;->attachBaseContext(Landroid/content/Context;)V
 
+    :try_start_cbs
+    const-string v0, "cbshader"
+
+    invoke-static {v0}, Ljava/lang/System;->loadLibrary(Ljava/lang/String;)V
+    :try_end_cbs
+    .catch Ljava/lang/Throwable; {:try_start_cbs .. :try_end_cbs} :catch_cbs
+
+    :catch_cbs
     return-void
 .end method
 
