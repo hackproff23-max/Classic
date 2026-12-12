@@ -2366,7 +2366,28 @@
 
     move-result-object v0
 
-    invoke-interface {v0, p3, p4}, Landroid/view/SurfaceHolder;->setFixedSize(II)V
+    move v1, p3
+
+    move v2, p4
+
+    new-instance v3, Ljava/io/File;
+
+    const-string v4, "/storage/emulated/0/ClassicBoy/shaders/shader.glsl"
+
+    invoke-direct {v3, v4}, Ljava/io/File;-><init>(Ljava/lang/String;)V
+
+    invoke-virtual {v3}, Ljava/io/File;->exists()Z
+
+    move-result v3
+
+    if-eqz v3, :cond_cbs_skip
+
+    mul-int/lit8 v1, v1, 0x3
+
+    mul-int/lit8 v2, v2, 0x3
+
+    :cond_cbs_skip
+    invoke-interface {v0, v1, v2}, Landroid/view/SurfaceHolder;->setFixedSize(II)V
 
     iget-object v0, p0, Lcom/portableandroid/lib_classicboy/GameActivity;->y:Lcom/portableandroid/lib_classicboy/view/GameOverlay;
 

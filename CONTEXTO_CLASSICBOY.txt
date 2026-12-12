@@ -1,0 +1,167 @@
+CONTEXTO DO PROJETO - CLASSICBOY (SHADERS GLSL)
+================================================
+
+REPOSITORIO
+-----------
+GitHub: hackproff23-max/Classic
+URL:    https://github.com/hackproff23-max/Classic
+Pasta local no Termux: ~/Classic
+Pacote do app: com.portableandroid.classicboy
+
+
+OBJETIVO
+--------
+Adicionar ao ClassicBoy a funcao de importar shaders GLSL (por exemplo
+sabr-v3.0, xBR, scanlines, CRT) em cada um dos emuladores do app.
+Meta final: suportar o maximo de formatos de shader possivel, em fases.
+
+
+COMO O PROJETO ESTA FORMADO
+---------------------------
+O repositorio contem o codigo do ClassicBoy ja descompilado, mais os
+arquivos novos do projeto de shaders:
+
+  CLASSICBOY-SOURCE/
+    APKTOOL/   -> projeto apktool (smali, res, lib, assets, AndroidManifest.xml)
+                  E dele que o APK e reconstruido.
+    JADX/      -> codigo Java descompilado, SOMENTE para leitura/consulta.
+                  Nao e usado no build.
+  shim/
+    cbshader.c -> shim nativo (C) que aplica o shader. Compilado no Actions.
+  .github/workflows/
+    build.yml  -> workflow do GitHub Actions que compila e assina o APK.
+
+Como o APK e gerado (build.yml):
+  1. Compila shim/cbshader.c com o NDK (armv7a) e gera libcbshader.so,
+     copiado para CLASSICBOY-SOURCE/APKTOOL/lib/armeabi-v7a/.
+  2. Baixa o apktool 2.9.3 e reconstroi o APK a partir de APKTOOL/.
+  3. Alinha (zipalign) e assina com uma chave gerada na hora.
+  4. Publica o APK como artefato "ClassicBoy-APK" do Actions.
+  O build dispara a cada push na branch main (ou manualmente em Actions).
+
+
+O QUE JA FOI FEITO
+------------------
+1) Correcao do crash ao abrir o app
+   - Erro: ClassCastException "java.lang.Long cannot be cast to
+     java.lang.Integer" em com.portableandroid.classicboy.
+     AppClassicboyDNqyeteLGQE (hook de assinatura do PackageManager).
+   - Causa: no Android novo getPackageInfo recebe as flags como Long, e o
+     codigo fazia cast direto para Integer.
+   - Correcao (smali): trocar Integer por Number (check-cast e intValue)
+     em AppClassicboyDNqyeteLGQE.smali.
+   - Resultado: o APK compilado pelo Actions abre e roda normalmente.
+     Esta e a BASE CONFIRMADA que funciona.
+
+2) Workflow de build no GitHub Actions (build.yml), com assinatura.
+
+3) Etapa A dos shaders (shim nativo) - enviada ao repo, shim funcionando, efeito visual ainda nao validado:
+   - shim/cbshader.c
+   - cbshader.c agora grava log em /storage/emulated/0/ClassicBoy/cbshader.log
+   - AppClassicboyDNqyeteLGQE.smali passou a carregar a lib "cbshader" na
+     abertura do app (attachBaseContext), dentro de try/catch para nao
+     derrubar o app se o carregamento falhar.
+   - build.yml ganhou o passo de compilar o shim com o NDK.
+
+
+COMO O SISTEMA DE SHADERS FUNCIONA (DESENHO)
+--------------------------------------------
+Descobertas sobre o ClassicBoy:
+  - Toda a renderizacao e nativa (libclassicboy.so + SDL2). Nao ha codigo
+    GL em Java.
+  - Os cores estilo libretro (fceumm, snes9x, mgba, genplus, pcsx, stella,
+    fbalpha, vba_m) desenham o frame pelo renderer do libclassicboy.so.
+  - O app so tem dois shaders embutidos (textura simples e textura com
+    alpha) e o unico filtro de video e Nearest/Linear.
+  - O libclassicboy.so importa as funcoes GL direto da libGLESv2
+    (glDrawArrays, glTexImage2D, glViewport, glUseProgram etc.).
+  - O N64 (plugins mupen64plus) desenha por conta propria e NAO e coberto
+    por esta solucao.
+
+Como o shim funciona:
+  - libcbshader.so e carregada na abertura do app. Uma thread fica
+    verificando (a cada 250 ms) se o libclassicboy.so foi carregado.
+  - Ao achar, faz patch da GOT/PLT do libclassicboy.so para trocar as
+    funcoes GL por versoes do shim.
+  - O shim observa o estado (textura do frame, viewport, matriz MVP,
+    atributos de vertice). Quando o app desenha o frame do emulador
+    (glDrawArrays com a textura do frame), o shim redesenha com o
+    programa do shader do usuario.
+  - Formato aceito nesta etapa: .glsl estilo libretro de arquivo unico
+    (#if defined(VERTEX) ... #elif defined(FRAGMENT)). Uniforms
+    suportados: MVPMatrix, OutputSize, TextureSize, InputSize, Texture,
+    FrameCount, FrameDirection. Atributos: VertexCoord, TexCoord, COLOR.
+  - Se o shader nao existir ou der erro de compilacao/link, o desenho
+    original e usado (o jogo continua normal).
+
+Arquivo do shader (nesta etapa):
+  /storage/emulated/0/ClassicBoy/shaders/shader.glsl
+  (nome fixo; um unico shader vale para todos os emuladores)
+  Shader de teste usado: sabr-v3.0 (sabr__sabr-v3_0.glsl), formato libretro.
+  Para colocar via Termux:
+    mkdir -p ~/storage/shared/ClassicBoy/shaders && cp ~/storage/downloads/sabr__sabr-v3_0.glsl ~/storage/shared/ClassicBoy/shaders/shader.glsl
+
+
+ESTADO ATUAL (atualizado em 2026-12-12)
+---------------------------------------
+Etapa A: o shim FUNCIONA tecnicamente, mas o efeito do shader ainda nao
+e visivel. Ultima validacao em aparelho (log /storage/emulated/0/
+ClassicBoy/cbshader.log, jogo de GBA 240x160):
+  - "cbshader iniciado"            -> lib carregou
+  - "GOT patch: 9 entradas"        -> as 9 funcoes GL foram interceptadas
+  - "shader carregado: ..."        -> sabr-v3.0 compilou e linkou (shaderState=1)
+  - status: curTex=1 frameTex=1 curProg=6 locPos=0 locTex=1 sub=240x160
+            vp=240x160            -> deteccao do frame OK, draws continuos
+
+CAUSA PROVAVEL de nao aparecer efeito (hipotese forte):
+  O ClassicBoy usa SurfaceView com tamanho FIXO igual a resolucao do
+  emulador (GameActivity.U0 -> holder.setFixedSize(w, h); no onCreate usa
+  p.V / p.W). Ou seja, a superficie GL e 240x160 e o Android amplia para a
+  tela depois. O shader roda com OutputSize=240x160 (1:1), entao o SABR
+  nao tem como gerar detalhe extra: a imagem sai praticamente igual.
+
+CORRECAO EM TESTE (enviada, nao validada):
+  GameActivity.smali, metodo U0: se existir
+  /storage/emulated/0/ClassicBoy/shaders/shader.glsl, a superficie passa a
+  ser 3x maior (setFixedSize(w*3, h*3)). Sem o arquivo, comportamento
+  original. Fator 3 fixo e so para teste (GBA 240x160 -> 720x480).
+  Riscos a observar no log (linha status, campo vp):
+    * vp=720x480 e jogo preenchendo a tela -> funcionou
+    * vp=720x480 mas jogo pequeno no canto -> o nativo usa o tamanho do
+      frame para o viewport; precisara tratar no shim (glViewport)
+    * vp continua 240x160 -> o nativo nao esta usando o tamanho da superficie
+  Depois de validar: trocar o fator fixo por calculo a partir do tamanho
+  da tela (GameOverlay.getDimension()) e ajustar tambem o setFixedSize do
+  onCreate se necessario. Atencao: N64 tambem passa por U0? (a verificar)
+  e superficie maior custa desempenho.
+
+NOTA: o logcat do Termux NAO le logs de outros apps (sem root). Por isso o
+shim grava log em arquivo. Ler com:
+    cat ~/storage/shared/ClassicBoy/cbshader.log
+
+
+PROXIMOS PASSOS PLANEJADOS
+--------------------------
+Validar a Etapa A (superficie maior + shader visivel) antes de avancar.
+Depois, uma mudanca isolada por vez, sempre a partir de uma base que
+funciona:
+  Etapa B - shader por emulador (subpasta por core: snes9x, mgba, pcsx...)
+            e nome de arquivo livre.
+  Etapa C - menu no app para escolher o shader.
+Fases de formatos:
+  Fase 1 - .glsl libretro de arquivo unico (Etapa A) + par .vert/.frag
+  Fase 2 - .glslp (varias passadas, texturas LUT, #pragma parameter)
+  Fase 3 - estilo Shadertoy (mainImage)
+  Fase 4 - .slang/.slangp (exige glslang + SPIRV-Cross no build)
+Nao previstos: ReShade .fx (HLSL) e Cg (.cg/.cgp), por limitacao tecnica
+(os shaders Cg populares tem versao .glsl pronta).
+
+
+REGRAS DE TRABALHO COMBINADAS
+-----------------------------
+  - Uma mudanca isolada e verificavel por vez, sempre a partir de uma
+    base confirmada que funciona.
+  - Nao alterar logica/macros/estrutura dos shaders sem pedido explicito.
+  - Comandos do Termux em uma linha so (cd, git pull/guarda, alteracao,
+    git add/commit/push; cp dos arquivos alterados para
+    ~/storage/downloads/), sem heredoc e sem zip; git ja logado.
