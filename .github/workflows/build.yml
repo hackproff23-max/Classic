@@ -1,0 +1,35 @@
+name: Build ClassicBoy
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+
+      - name: Baixar apktool
+        run: wget -q https://github.com/iBotPeaches/Apktool/releases/download/v2.9.3/apktool_2.9.3.jar -O apktool.jar
+
+      - name: Compilar
+        run: java -jar apktool.jar b CLASSICBOY-SOURCE/APKTOOL -o unsigned.apk
+
+      - name: Alinhar e assinar
+        run: |
+          BT=$(ls -d $ANDROID_HOME/build-tools/* | sort -V | tail -1)
+          $BT/zipalign -f -p 4 unsigned.apk aligned.apk
+          keytool -genkeypair -keystore ks.jks -storepass android -keypass android -alias key -keyalg RSA -keysize 2048 -validity 10000 -dname "CN=ClassicBoy"
+          $BT/apksigner sign --ks ks.jks --ks-pass pass:android --key-pass pass:android --out ClassicBoy.apk aligned.apk
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ClassicBoy-APK
+          path: ClassicBoy.apk
