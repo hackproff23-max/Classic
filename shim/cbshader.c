@@ -20,7 +20,20 @@
 #include <GLES2/gl2.h>
 
 #define TAG "CBShader"
-#define LOG(...) __android_log_print(ANDROID_LOG_INFO, TAG, __VA_ARGS__)
+#define LOG_DIR "/storage/emulated/0/ClassicBoy"
+#define LOG_PATH LOG_DIR "/cbshader.log"
+#include <stdarg.h>
+static void cb_log(const char *fmt, ...) {
+    char buf[600];
+    va_list ap;
+    va_start(ap, fmt);
+    vsnprintf(buf, sizeof(buf), fmt, ap);
+    va_end(ap);
+    __android_log_print(ANDROID_LOG_INFO, TAG, "%s", buf);
+    FILE *f = fopen(LOG_PATH, "a");
+    if (f) { fprintf(f, "%s\n", buf); fclose(f); }
+}
+#define LOG(...) cb_log(__VA_ARGS__)
 #define SHADER_PATH "/storage/emulated/0/ClassicBoy/shaders/shader.glsl"
 
 /* ---------- ponteiros para as funcoes GL reais ---------- */
@@ -264,6 +277,12 @@ static void hk_glTexSubImage2D(GLenum t, GLint lvl, GLint x, GLint y, GLsizei w,
 }
 
 static void hk_glDrawArrays(GLenum mode, GLint first, GLsizei count) {
+    static int ndraw, nstat;
+    if (++ndraw % 600 == 1 && nstat < 8) {
+        nstat++;
+        LOG("status: draws=%d curTex=%u frameTex=%u curProg=%u locPos=%d locTex=%d shaderState=%d sub=%dx%d vp=%dx%d",
+            ndraw, curTex, frameTex, curProg, locPos, locTex, shaderState, subW, subH, vp[2], vp[3]);
+    }
     if (curTex && curTex == frameTex && curProg && curProg != ourProg) {
         if (shader_draw(mode, first, count)) return;
     }
@@ -366,6 +385,8 @@ static void *poll_thread(void *arg) {
 }
 
 __attribute__((constructor)) static void cbshader_init(void) {
+    mkdir(LOG_DIR, 0775);
+    { FILE *lf = fopen(LOG_PATH, "w"); if (lf) fclose(lf); }
     if (!resolve_gl()) { LOG("falha ao resolver libGLESv2"); return; }
     pthread_t t;
     pthread_create(&t, NULL, poll_thread, NULL);
