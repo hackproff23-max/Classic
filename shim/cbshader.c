@@ -18,6 +18,7 @@
 #include <sys/stat.h>
 #include <android/log.h>
 #include <GLES2/gl2.h>
+#include <EGL/egl.h>
 
 #define TAG "CBShader"
 #define LOG_DIR "/storage/emulated/0/ClassicBoy"
@@ -66,7 +67,17 @@ GLFN(void, VertexAttrib4f, (GLuint, GLfloat, GLfloat, GLfloat, GLfloat));
 GLFN(void, EnableVertexAttribArray, (GLuint));
 GLFN(void, DisableVertexAttribArray, (GLuint));
 
+static EGLSurface (*r_eglGetCurrentSurface)(EGLint);
+static EGLDisplay (*r_eglGetCurrentDisplay)(void);
+static EGLBoolean (*r_eglQuerySurface)(EGLDisplay, EGLSurface, EGLint, EGLint *);
+
 static int resolve_gl(void) {
+    void *he = dlopen("libEGL.so", RTLD_NOW);
+    if (he) {
+        r_eglGetCurrentSurface = dlsym(he, "eglGetCurrentSurface");
+        r_eglGetCurrentDisplay = dlsym(he, "eglGetCurrentDisplay");
+        r_eglQuerySurface = dlsym(he, "eglQuerySurface");
+    }
     void *h = dlopen("libGLESv2.so", RTLD_NOW);
     if (!h) return 0;
 #define R(n) r_##n = dlsym(h, "gl" #n); if (!r_##n) return 0;
@@ -249,6 +260,23 @@ static void hk_glUniformMatrix4fv(GLint l, GLsizei c, GLboolean t, const GLfloat
 }
 
 static void hk_glViewport(GLint x, GLint y, GLsizei w, GLsizei h) {
+    /* O nativo usa o tamanho do frame (ex.: 240x160) como viewport, mesmo com a
+       superficie maior. Se o viewport comeca em (0,0) e e menor que a superficie,
+       estica para a superficie inteira (igual ao comportamento 1x original). */
+    if (r_eglQuerySurface && r_eglGetCurrentSurface && r_eglGetCurrentDisplay && x == 0 && y == 0) {
+        EGLSurface es = r_eglGetCurrentSurface(EGL_DRAW);
+        EGLint sw = 0, sh = 0;
+        if (es != EGL_NO_SURFACE) {
+            EGLDisplay ed = r_eglGetCurrentDisplay();
+            r_eglQuerySurface(ed, es, EGL_WIDTH, &sw);
+            r_eglQuerySurface(ed, es, EGL_HEIGHT, &sh);
+        }
+        if (sw > 0 && sh > 0 && (w < sw || h < sh)) {
+            static int nlog;
+            if (nlog < 3) { nlog++; LOG("viewport %dx%d ajustado para superficie %dx%d", w, h, sw, sh); }
+            w = sw; h = sh;
+        }
+    }
     vp[0] = x; vp[1] = y; vp[2] = w; vp[3] = h;
     r_Viewport(x, y, w, h);
 }
