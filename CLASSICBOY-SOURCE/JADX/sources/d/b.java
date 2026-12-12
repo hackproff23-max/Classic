@@ -1,0 +1,11 @@
+package d;
+
+/* JADX INFO: loaded from: classes.dex */
+public interface b {
+
+    /* JADX INFO: renamed from: a, reason: collision with root package name */
+    public static final b f5204a = new a();
+
+    public class a implements b {
+    }
+}

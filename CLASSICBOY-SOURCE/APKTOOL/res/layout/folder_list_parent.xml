@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<RelativeLayout android:layout_width="match_parent" android:layout_height="56.0dp" android:paddingEnd="?android:scrollbarSize"
+  xmlns:android="http://schemas.android.com/apk/res/android">
+    <ImageView android:id="@id/folderImage" android:layout_width="32.0dp" android:layout_height="32.0dp" android:layout_marginTop="4.0dp" android:layout_marginBottom="4.0dp" android:src="@drawable/ic_folder" android:layout_centerVertical="true" android:layout_marginStart="32.0dp" android:layout_marginEnd="16.0dp" />
+    <TextView android:textAppearance="?android:textAppearanceMedium" android:id="@id/folderName" android:layout_width="wrap_content" android:layout_height="wrap_content" android:maxLines="1" android:maxLength="30" android:layout_centerVertical="true" android:layout_marginEnd="16.0dp" android:layout_toEndOf="@id/folderImage" />
+    <TextView android:textAppearance="?android:textAppearanceSmall" android:id="@id/romsCount" android:layout_width="wrap_content" android:layout_height="wrap_content" android:maxLines="1" android:layout_centerVertical="true" android:layout_marginStart="16.0dp" android:layout_marginEnd="16.0dp" android:layout_alignParentEnd="true" />
+</RelativeLayout>

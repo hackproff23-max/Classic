@@ -1,0 +1,7 @@
+-- Credit --
+
+This plugin is a port of Stella. The plugin is open-source and licensed under the GNU GPL. 
+
+To download the source code, please visit:
+https://github.com/stella-emu/stella
+

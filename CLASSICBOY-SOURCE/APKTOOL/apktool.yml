@@ -1,0 +1,26 @@
+version: 3.0.3-dirty
+apkFileName: ClassicBoy Pro.apk
+usesFramework:
+  ids:
+  - 1
+sdkInfo:
+  minSdkVersion: 18
+  targetSdkVersion: 29
+versionInfo:
+  versionCode: 99
+  versionName: 6.3.2
+resourcesInfo:
+  packageId: 127
+doNotCompress:
+- arsc
+- ogg
+- png
+- webp
+- androidsupportmultidexversion.txt
+- assets/data/config/PlayStation/gestures.cfg
+- assets/data/readme
+- assets/databases/rom_database.db.zip
+- assets/library/readme.txt
+- assets/rom/readme.txt
+- okhttp3/internal/publicsuffix/publicsuffixes.gz
+- res/raw/sega_saturn_sizes.bin

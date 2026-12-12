@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.preference.PreferenceScreen android:key="screenMemCard"
+  xmlns:android="http://schemas.android.com/apk/res/android" xmlns:classicboy="http://schemas.android.com/apk/res-auto">
+    <androidx.preference.PreferenceCategory android:title="Memory card 1" android:key="categoryMemCard1">
+        <com.portableandroid.lib_classicboy.preference.PathPreference android:icon="@drawable/ic_memcard_export" android:title="Export memory card 1 to file" android:key="memCard1ExportToPath" android:summary="" android:defaultValue="@string/pathSelectedGame_default" classicboy:selectionMode="0" />
+        <com.portableandroid.lib_classicboy.preference.PathPreference android:icon="@drawable/ic_memcard_import" android:title="Import memory card 1 from file" android:key="memCard1ImportFromPath" android:summary="" android:defaultValue="@string/pathSelectedGame_default" classicboy:selectionMode="1" />
+        <androidx.preference.Preference android:icon="@drawable/ic_memcard_export" android:title="" android:key="memCard1ExportToSaf" android:summary="" />
+        <androidx.preference.Preference android:icon="@drawable/ic_memcard_import" android:title="" android:key="memCard1ImportFromSaf" android:summary="" />
+        <androidx.preference.Preference android:icon="@drawable/ic_memcard_import" android:title="Import memory card 1 from another core" android:key="memCard1ImportFromCore1" android:summary="" />
+        <androidx.preference.Preference android:icon="@drawable/ic_memcard_import" android:title="Import memory card 1 from another core" android:key="memCard1ImportFromCore2" android:summary="" />
+        <androidx.preference.Preference android:icon="@drawable/ic_data_revert" android:title="Revert import of memory card 1" android:key="memCard1ImportRevert" android:summary="@string/core_importMemCardRevert_summary" />
+    </androidx.preference.PreferenceCategory>
+    <androidx.preference.PreferenceCategory android:title="Memory card 2" android:key="categoryMemCard2">
+        <com.portableandroid.lib_classicboy.preference.PathPreference android:icon="@drawable/ic_memcard_export" android:title="Export memory card 2 to file" android:key="memCard2ExportToPath" android:summary="" android:defaultValue="@string/pathSelectedGame_default" classicboy:selectionMode="0" />
+        <com.portableandroid.lib_classicboy.preference.PathPreference android:icon="@drawable/ic_memcard_import" android:title="Import memory card 2 from file" android:key="memCard2ImportFromPath" android:summary="" android:defaultValue="@string/pathSelectedGame_default" classicboy:selectionMode="1" />
+        <androidx.preference.Preference android:icon="@drawable/ic_memcard_export" android:title="" android:key="memCard2ExportToSaf" android:summary="" />
+        <androidx.preference.Preference android:icon="@drawable/ic_memcard_import" android:title="" android:key="memCard2ImportFromSaf" android:summary="" />
+        <androidx.preference.Preference android:icon="@drawable/ic_memcard_import" android:title="Import memory card 2 from another core" android:key="memCard2ImportFromCore1" android:summary="" />
+        <androidx.preference.Preference android:icon="@drawable/ic_memcard_import" android:title="Import memory card 2 from another core" android:key="memCard2ImportFromCore2" android:summary="" />
+        <androidx.preference.Preference android:icon="@drawable/ic_data_revert" android:title="Revert import of memory card 2" android:key="memCard2ImportRevert" android:summary="@string/core_importMemCardRevert_summary" />
+    </androidx.preference.PreferenceCategory>
+</androidx.preference.PreferenceScreen>

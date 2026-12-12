@@ -1,0 +1,3 @@
+<?xml version="1.0" encoding="utf-8"?>
+<CheckedTextView android:textAppearance="@android:style/TextAppearance.Medium" android:ellipsize="marquee" android:gravity="center_vertical" android:id="@android:id/text1" android:paddingLeft="16.0dp" android:paddingRight="7.0dp" android:layout_width="match_parent" android:layout_height="wrap_content" android:checkMark="?android:listChoiceIndicatorSingle" android:minHeight="?android:listPreferredItemHeight" android:paddingStart="16.0dp" android:paddingEnd="7.0dp"
+  xmlns:android="http://schemas.android.com/apk/res/android" />

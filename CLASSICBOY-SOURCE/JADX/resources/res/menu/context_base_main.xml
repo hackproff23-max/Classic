@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="utf-8"?>
+<menu xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto">
+    <item
+        android:icon="@drawable/ic_rename"
+        android:id="@+id/contextMenuRenameId"
+        android:title="@string/fileOperator_rename"/>
+    <item
+        android:icon="@drawable/ic_picture"
+        android:id="@+id/contextMenuThumbId"
+        android:title="@string/contextMenuThumb"/>
+    <item
+        android:icon="@drawable/ic_loyalty"
+        android:id="@+id/contextMenuShortcutId"
+        android:title="@string/contextMenuShortcut"/>
+    <item
+        android:icon="@drawable/ic_list_remove"
+        android:id="@+id/contextMenuRemoveId"
+        android:title="@string/contextMenuRemoveFromList"/>
+    <item
+        android:icon="@drawable/ic_delete_forever"
+        android:id="@+id/contextMenuDeleteId"
+        android:title="@string/contextMenuRemoveFromStorage"/>
+    <item
+        android:icon="@drawable/ic_extension"
+        android:id="@+id/contextMenuCoreSel"
+        android:title="@string/contextMenuCoreSel"/>
+    <item
+        android:icon="@drawable/ic_share"
+        android:id="@+id/contextMenuStateShareId"
+        android:title="@string/contextMenuStateShare"/>
+    <item
+        android:icon="@drawable/ic_data_export"
+        android:id="@+id/contextMenuStateExportId"
+        android:title="@string/contextMenuStateExport"/>
+    <item
+        android:icon="@drawable/ic_data_import"
+        android:id="@+id/contextMenuStateImportId"
+        android:title="@string/contextMenuStateImport"/>
+    <item
+        android:icon="@drawable/ic_view_headline"
+        android:id="@+id/contextMenuDetailId"
+        android:title="@string/contextMenuDetail"/>
+</menu>

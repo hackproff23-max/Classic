@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout android:orientation="horizontal" android:layout_width="match_parent" android:layout_height="wrap_content"
+  xmlns:android="http://schemas.android.com/apk/res/android">
+    <ImageView android:layout_gravity="center" android:id="@id/fileIcon" android:padding="4.0dp" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="5.0dp" android:layout_marginBottom="5.0dp" android:src="@drawable/ic_folder" android:layout_marginStart="8.0dp" android:layout_marginEnd="8.0dp" />
+    <LinearLayout android:layout_gravity="center" android:orientation="vertical" android:id="@id/fileText" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="5.0dp" android:layout_marginBottom="5.0dp" android:layout_marginEnd="8.0dp">
+        <TextView android:textAppearance="?android:textAppearanceMedium" android:textStyle="normal" android:ellipsize="marquee" android:id="@id/BrowserTextView01" android:fadingEdge="horizontal" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@id/BrowserTextView01" android:singleLine="false" />
+        <TextView android:textAppearance="?android:textAppearanceSmall" android:textColor="?android:textColorSecondary" android:id="@id/BrowserTextView02" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="4.0dp" android:text="@id/BrowserTextView02" android:singleLine="true" />
+    </LinearLayout>
+</LinearLayout>

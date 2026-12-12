@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.coordinatorlayout.widget.CoordinatorLayout android:orientation="vertical" android:id="@id/rootLayout" android:layout_width="match_parent" android:layout_height="match_parent"
+  xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto">
+    <RelativeLayout android:id="@id/content" android:layout_width="match_parent" android:layout_height="match_parent">
+        <com.google.android.material.appbar.AppBarLayout android:theme="@style/AppTheme.AppBarOverlay" android:id="@id/appBarLayout" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_alignParentTop="true">
+            <com.google.android.material.tabs.TabLayout android:id="@id/tablayout" android:layout_width="match_parent" android:layout_height="wrap_content" app:tabGravity="fill" app:tabMode="fixed" style="@style/CustomTabLayout" />
+        </com.google.android.material.appbar.AppBarLayout>
+        <LinearLayout android:orientation="vertical" android:id="@id/listsPanel" android:layout_width="match_parent" android:layout_height="match_parent" android:layout_above="@id/bottomNavigation" android:layout_below="@id/appBarLayout">
+            <androidx.viewpager.widget.ViewPager android:id="@id/viewpager" android:layout_width="match_parent" android:layout_height="0.0dp" android:layout_weight="1.0" />
+            <LinearLayout android:orientation="horizontal" android:id="@id/searchLayout" android:background="@drawable/background_frame" android:padding="4.0dp" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_margin="8.0dp">
+                <ImageButton android:layout_gravity="center" android:id="@id/buttonFavorite" android:padding="4.0dp" android:focusable="false" android:layout_width="32.0dp" android:layout_height="32.0dp" android:src="@drawable/ic_search" android:scaleType="centerInside" style="@style/Widget.AppCompat.Button.Borderless.Colored" />
+                <TextView android:textAppearance="?android:textAppearanceSmall" android:textStyle="italic" android:ellipsize="marquee" android:gravity="center_vertical" android:layout_gravity="center_vertical" android:id="@id/textQueryWord" android:focusable="false" android:fadingEdge="horizontal" android:layout_width="0.0dp" android:layout_height="wrap_content" android:maxLines="3" android:singleLine="false" android:layout_weight="1.0" android:layout_marginStart="4.0dp" />
+            </LinearLayout>
+        </LinearLayout>
+        <ProgressBar android:id="@id/loadItemsProgressBar" android:visibility="gone" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_centerInParent="true" />
+        <com.google.android.material.bottomnavigation.BottomNavigationView android:id="@id/bottomNavigation" android:background="?colorPrimary" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_alignParentBottom="true" app:itemIconTint="@color/white" app:itemTextColor="@android:color/white" app:labelVisibilityMode="labeled" app:menu="@menu/tv_bottom_menu" />
+    </RelativeLayout>
+</androidx.coordinatorlayout.widget.CoordinatorLayout>

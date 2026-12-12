@@ -1,0 +1,313 @@
+//VS_BASEBALL
+//[1] miss?
+
+
+// VS_BATTLECITY
+[2]
+Name=battlecity
+Dip0="Credits for 2 Players"
+Dip0_O=$00 2,$01 1
+Dip1="Lives"
+Dip1_O=$00 5,$01 3
+Dip2="Demo Sounds"
+Dip2_O=$00 disabled,$01 enabled
+
+// VS_CASTLEVANIA
+[3]
+Name=castlevania
+Dip0="Coinage"
+Dip0_O=$00 1 Coin 1 Credit,$01 1 Coin 2 Credits,$02 1 Coin 3 Credits,$03 2 Coins 1 Credit,$04 3 Coins 1 Credit,$05 4 Coins 1 Credit,$06 5 Coins 1 Credit,$07 Free Play
+Dip1="Lives"
+Dip1_O=$00 3,$01 2
+Dip2="Bonus"
+Dip2_O=$00 100k,$01 200k,$02 300k,$03 400k
+Dip3="Difficulty"
+Dip3_O=$00 Normal,$01 hard
+
+// VS_CLUCLULAND
+[4]
+Name=clucluland
+Dip0="Coinage"
+Dip0_O=$00 1 Coin 1 Credit,$01 1 Coin 2 Credits,$02 1 Coin 3 Credits,$03 1 Coin 4 Credits,$04 2 Coins 1 Credit,$05 2 Coins 1 Credit,$06 3 Coins 1 Credit,$07 4 Coins 1 Credit,$08 Free Play
+Dip1="Lives"
+Dip1_O=$00 3,$01 4,$02 5,$03 2
+
+// VS_DRMARIO
+[5]
+Name=drmario
+Dip0="Drop Rate Increase After"
+Dip0_O=$00 7 Pills,$01 8 Pills,$02 9 Pills,$03 10 Pills
+Dip1="Virus Level"
+Dip1_O=$00 1,$00 3,$00 5,$00 7
+Dip2="Drop Speed Up"
+Dip2_O=$00 Slow,$01 Medium,$02 Fast,$03 Fastest
+Dip3="Free Play"
+Dip3_O=$00 disabled,$01 enabled
+Dip4="Demo Sounds"
+Dip4_O=$00 enabled,$01 disabled
+
+// VS_DUCKHUNT
+[6]
+Name=duckhunt
+Dip0="Coinage"
+Dip0_O=$00 1 Coin 1 Credit,$01 1 Coin 2 Credits,$02 1 Coin 3 Credits,$03 2 Coins 1 Credit,$04 3 Coins 1 Credit,$05 4 Coins 1 Credit,$06 5 Coins 1 Credit,$07 Free Play
+Dip1="Difficulty"
+Dip1_O=$00 Normal,$01 Medium,$02 Hard,$03 Easy
+Dip2="Miss per game"
+Dip2_O=$00 5 $01 3
+Dip3="Bonus Life"
+Dip3_O=$00 30000,$01 50000,$02 80000,$03 100000
+
+// VS_EXITEBIKE
+[7]
+Name=excitebike
+Dip0="Coinage"
+Dip0_O=$00 1 Coin 1 Credit,$01 1 Coin 2 Credits,$02 1 Coin 3 Credits,$03 1 Coins 4 Credits,$04 2 Coins 1 Credit,$05 3 Coins 1 Credit,$06 4 Coins 1 Credit,$07 Free Play
+Dip1="Bonus Bike"
+Dip1_O=$00 100k and Every 50k,$01 100k Only,$02 Every 100k,$03 None
+Dip2="1st Qualifying Time"
+Dip2_O=$00 Easy,$01 Hard
+Dip3="2nd Qualifying Time"
+Dip3_O=$00 Easy,$01 Hard
+
+// VS_FREEDOMFORCE
+[8]
+Name=freedomforce
+Dip0="Coinage"
+Dip0_O=$00 1 Coin 1 Credit,$01 1 Coin 2 Credits,$02 1 Coin 3 Credits,$03 2 Coins 1 Credit,$04 3 Coins 1 Credit,$05 4 Coins 1 Credit,$06 5 Coins 1 Credit,$07 Free Play
+Dip1="Health Awarded At"
+Dip1_O=$00 10k 50k,$01 20K 60k,$02 20k 60k Every 60k,$03 10k 50k Every 50k
+Dip2="Difficulty (Damage)"
+Dip2_O=$00 Normal,$01 Easy,$02 Hard,$03 Hardest
+Dip3="Difficulty (Enemy)"
+Dip3_O=$00 Normal,$01 Hard
+
+// VS_GOONIES
+[9]
+Name=goonies
+Dip0="Coinage"
+Dip0_O=$00 1 Coin 1 Credit,$01 1 Coin 2 Credits,$02 1 Coin 3 Credits,$03 2 Coins 1 Credit,$04 3 Coins 1 Credit,$05 4 Coins 1 Credit,$06 5 Coins 1 Credit,$07 Free Play
+Dip1="Lives"
+Dip1_O=$00 3,$01 4
+Dip2="Bonus"
+Dip2_O=$00 40000,$01 50000,$02 60000,$03 70000
+Dip3="Timer"
+Dip3_O=$00 Slow,$01 Fast
+Dip4="Demo Sounds"
+Dip4_O=$00 enabled,$01 disabled
+
+// VS_GRADIUS
+[10]
+Name=gradius
+Dip0="Coinage"
+Dip0_O=$00 1 Coin 1 Credit,$01 1 Coin 2 Credits,$02 1 Coin 3 Credits,$03 2 Coins 1 Credit,$04 3 Coins 1 Credit,$05 4 Coins 1 Credit,$06 5 Coins 1 Credit,$07 Free Play
+Dip1="Lives"
+Dip1_O=$00 3,$01 4
+Dip2="Bonus"
+Dip2_O=$00 100k,$01 200k,$02 300k,$03 400k
+Dip3="Difficulty"
+Dip3_O=$00 Normal,$01 Hard
+Dip4="Demo Sounds"
+Dip4_O=$00 enabled,$01 disabled
+
+// VS_GUMSHOE
+[11]
+Name=gumshoe
+Dip0="Coinage"
+Dip0_O=$00 1 Coin 1 Credit,$01 1 Coin 2 Credits,$02 1 Coin 3 Credits,$03 2 Coins 1 Credit,$04 3 Coins 1 Credit,$05 4 Coins 1 Credit,$06 5 Coins 1 Credit,$07 Free Play
+Dip1="Difficulty"
+Dip1_O=$00 Normal,$01 Easy,$02 Hard,$03 Hardest
+Dip2="Lives"
+Dip2_O=$00 3,$01 4
+Dip3="Bullets per Balloon"
+Dip3_O=$00 3,$01 2
+Dip4="Bonus Man Awarded"
+Dip4_O=$00 At 50000,$01 None
+
+// VS_HOGANSALLEY
+[12]
+Name=hogansalley
+Dip0="Coinage"
+Dip0_O=$00 1 Coin 1 Credit,$01 1 Coin 2 Credits,$02 1 Coin 3 Credits,$03 2 Coins 1 Credit,$04 3 Coins 1 Credit,$05 4 Coins 1 Credit,$06 5 Coins 1 Credit,$07 Free Play
+Dip1="Difficulty"
+Dip1_O=$00 Normal,$01 Easy,$02 Hard,$03 Hardest
+Dip2="Misses Per Game"
+Dip2_O=$00 5,$01 3
+Dip3="Bonus Life"
+Dip3_O=$00 30000,$01 50000,$02 80000,$03 100000
+
+// VS_ICECLIMBER
+[13]
+Name=iceclimber
+Dip0="Coinage"
+Dip0_O=$00 1 Coin 1 Credit,$01 1 Coin 2 Credits,$02 1 Coin 3 Credits,$03 1 Coin 4 Credits,$04 2 Coins 1 Credit,$05 3 Coins 1 Credit,$06 4 Coins 1 Credit,$07 Free Play
+Dip1="Lives"
+Dip1_O=$00 3,$01 4,$02 5,$03 7
+Dip2="Difficulty"
+Dip2_O=$00 Easy,$01 Hard
+Dip3="Time before bear appears"
+Dip3_O=$00 Long,$01 Short
+
+// VS_JAJAMARU
+[14]
+Name=jajamaru
+Dip0="Coinage"
+Dip0_O=$00 1 Coin 1 Credit,$01 1 Coin 2 Credits,$02 1 Coin 3 Credits,$03 1 Coin 4 Credits,$04 2 Coins 1 Credit,$05 3 Coins 1 Credit,$06 4 Coins 1 Credit,$07 Free Play
+Dip1="Lives"
+Dip1_O=$00 3,$01 4,$02 5
+Dip2="Demo Sounds"
+Dip2_O=$00 enabled,$01 disabled
+
+// VS_LADIESGOLF
+//[15] miss?
+
+// VS_MACHRIDER
+[16]
+Name=machrider
+Dip0="Coinage"
+Dip0_O=$00 1 Coin 1 Credit,$01 1 Coin 2 Credits,$02 1 Coin 3 Credits,$03 1 Coin 4 Credits,$04 2 Coins 1 Credit,$05 3 Coins 1 Credit,$06 4 Coins 1 Credit,$07 Free Play
+Dip1="Time"
+Dip1_O=$00 280 (Easy),$01 250,$02 220,$03 200 (Hard)
+Dip2="Enemies"
+Dip2_O=$00 Less,$01 More
+
+// VS_MIGHTYBOMBJACK
+[17]
+Name=mightybj
+Dip0="Coinage"
+Dip0_O=$00 1 Coin 1 Credit,$01 1 Coin 2 Credits,$02 1 Coin 3 Credits,$03 1 Coin 4 Credits,$04 2 Coins 1 Credit,$05 3 Coins 1 Credit,$06 4 Coins 1 Credit,$07 5 Coins 1 Credit
+Dip1="Lives"
+Dip1_O=$00 3,$01 4,$02 5,$03 2
+
+// VS_PINBALL
+[18]
+Name=pinball
+Dip0="Coinage"
+Dip0_O=$00 1 Coin 1 Credit,$01 1 Coin 2 Credits,$02 1 Coin 3 Credits,$03 1 Coin 4 Credits,$04 2 Coins 1 Credit,$05 3 Coins 1 Credit,$06 4 Coins 1 Credit,$07 Free Play
+Dip1="Side Drain Walls"
+Dip1_O=$00 High,$01 Low
+Dip2="Bonus Life"
+Dip2_O=$00 50000,$01 70000
+Dip3="Balls"
+Dip3_O=$00 3,$01 4,$02 5,$03 2
+Dip4="Ball Speed"
+Dip4_O=$00 Slow,$01 Fast
+
+// VS_PLATOON
+[19]
+Name=platoon
+Dip0="Demo Sounds"
+Dip0_O=$00 enabled,$01 disabled
+Dip1="Difficulty"
+Dip1_O=$00 Normal,$01 Medium,$02 Hard,$03 Easy
+Dip2="Coinage"
+Dip2_O=$00 1 Coin 1 Credit,$01 1 Coin 2 Credits,$02 1 Coin 3 Credits,$03 2 Coins 1 Credit,$04 3 Coins 1 Credit,$05 4 Coins 1 Credit,$06 5 Coins 1 Credit,$07 Free Play
+
+// VS_RBIBASEBALL
+[20]
+Name=atari_rbibb
+Dip0="Coinage"
+Dip0_O=$00 1 Coin 1 Credit,$01 1 Coin 2 Credits $02 2 Coins 1 Credit,$03 3 Coins 1 Credit
+Dip1="1p-inn 2p-inn time-min"
+Dip1_O=$00 2 2 4,$01 3 2 6,$02 4 3 7,$03 2 1 3
+Dip2="Demo Sounds"
+Dip2_O=$00 enabled,$01 disabled
+
+// VS_SLALOM
+[21]
+Name=slalom
+Dip0="Coinage"
+Dip0_O=$00 1 Coin 1 Credit,$01 1 Coin 2 Credits,$02 1 Coin 3 Credits,$03 2 Coins 1 Credit,$04 3 Coins 1 Credit,$05 4 Coins 1 Credit,$06 5 Coins 1 Credit,$07 Free Play
+Dip1="Freestyle Points"
+Dip1_O=$00 Hold Time,$01 Left Right
+Dip2="Difficulty"
+Dip2_O=$00 Normal,$01 Medium,$02 Hard,$03 Easy
+Dip3="Allow Continue"
+Dip3_O=$00 enabled,$01 disabled
+Dip4="Inverted Input"
+Dip4_O=$00 disabled,$01 enabled
+
+// VS_SMB
+[22]
+Name=smb
+Dip0="Coinage"
+Dip0_O=$00 1 Coin 1 Credit,$01 1 Coin 2 Credits,$02 1 Coin 3 Credits,$03 1 Coin 4 Credits,$04 1 Coin 5 Credits,$05 2 Coins 1 Credit,$06 3 Coins 1 Credit,$07 Free Play
+Dip1="Lives"
+Dip1_O=$00 3,$01 2
+Dip2="Bonus Life"
+Dip2_O=$00 100 coins,$01 150 coins,$02 200 coins,$03 250 coins
+Dip3="Timer"
+Dip3_O=$00 Slow,$01 Fast
+Dip4="Continue Lives"
+Dip4_O=$00 3,$01 4
+
+// VS_SOCCER
+[23]
+Name=soccer
+Dip0="Coinage"
+Dip0_O=$00 1 Coin 1 Credit,$01 1 Coin 2 Credits,$02 1 Coin 3 Credits,$03 1 Coin 4 Credits,$04 2 Coins 1 Credit,$05 3 Coins 1 Credit,$06 4 Coins 1 Credit,$07 Free Play
+Dip1="Points Timer"
+Dip1_O=$00 1000 Pts,$01 1200 Pts,$02 600 Pts,$03 800 Pts
+Dip2="Difficulty"
+Dip2_O=$00 Normal,$01 Medium,$02 Hard,$03 Easy
+
+// VS_STARLUSTER
+[24]
+Name=starluster
+Dip0="Coinage"
+Dip0_O=$00 1 Coin 1 Credit,$01 1 Coin 2 Credits $02 2 Coins 1 Credit,$03 3 Coins 1 Credit
+
+// VS_STROKEANDMATCHGOLF
+//[25] miss?
+
+// VS_SUPERSKYKID
+[26]
+Name=superskykid
+Dip0="Difficulty"
+Dip0_O=$00 Normal,$01 Medium,$02 Hard,$03 Easy
+Dip1="Lives"
+Dip1_O=$00 3,$01 2
+Dip2="Coinage"
+Dip2_O=$00 1 Coin 1 Credit,$01 1 Coin 2 Credits $02 2 Coins 1 Credit,$03 3 Coins 1 Credit
+
+// VS_SUPERXEVIOUS
+[27]
+Name=superxevious
+Dip0="Coinage"
+Dip0_O=$00 1 Coin 1 Credit,$01 1 Coin 2 Credits $02 2 Coins 1 Credit,$03 3 Coins 1 Credit
+
+// VS_TETRIS
+[28]
+Name=tetris
+Dip0="Difficulty"
+Dip0_O=$00 Normal,$01 Medium,$02 Hard,$03 Easy
+
+// VS_TKOBOXING
+[29]
+Name=tkoboxing
+Dip0="Coinage"
+Dip0_O=$00 1 Coin 1 Credit,$01 1 Coin 2 Credits $02 2 Coins 1 Credit,$03 3 Coins 1 Credit
+Dip1="Difficulty"
+Dip1_O=$00 Normal,$01 Hard,$02 Very Hard,$03 Easy
+
+// VS_TOPGUN
+[30]topgun
+Name=topgun
+Dip0="Coinage"
+Dip0_O=$00 1 Coin 1 Credit,$01 1 Coin 2 Credits,$02 1 Coin 3 Credits,$03 2 Coins 1 Credit,$04 3 Coins 1 Credit,$05 4 Coins 1 Credit,$06 5 Coins 1 Credit,$07 Free Play
+Dip1="Lives per Coin"
+Dip1_O=$00 3-12 Max,$01 2-9 Max
+Dip2="Bonus Life"
+Dip2_O=$00 30k and Every 50k,$01 50k and Every 100k,$02 100k and Every 150k,$03 200k and Every 200k
+Dip3="Difficulty"
+Dip3_O=$00 Easy,$01 Hard
+Dip4="Demo Sounds"
+Dip4_O=$00 enabled,$01 disabled
+
+// Nintendo World Championships 1990
+[1000]
+Name=dipswitch_nwc
+Dip0="Sets the game timer in minutes"
+Dip0_O=$00 5:00,$01 5:19,$02 5:38,$03 5:56,$04 6:15 (Tournament),$05 6:34,$06 6:53,$07 7:11,$08 7:30,$09 7:49,$10 8:08,$11 8:27,$12 8:45,$13 9:04,$14 9:23,$15 9:42
+Dip0_D=4
+

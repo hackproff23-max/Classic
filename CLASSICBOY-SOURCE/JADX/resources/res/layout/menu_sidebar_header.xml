@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:orientation="vertical"
+    android:paddingBottom="0dp"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent">
+    <LinearLayout
+        android:id="@+id/imageLayout"
+        android:focusable="false"
+        android:layout_width="279dp"
+        android:layout_height="193dp">
+        <ImageView
+            android:id="@+id/imageArt"
+            android:focusable="false"
+            android:layout_width="match_parent"
+            android:layout_height="193dp"
+            android:src="@drawable/ic_default_cover_art"/>
+    </LinearLayout>
+    <TextView
+        android:textAppearance="?android:attr/textAppearanceMedium"
+        android:id="@+id/gameTitle"
+        android:padding="5dp"
+        android:focusable="false"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="@string/app_name"/>
+</LinearLayout>

@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView android:id="@id/cheatEditView" android:padding="2.0dp" android:focusable="true" android:focusableInTouchMode="true" android:layout_width="match_parent" android:layout_height="match_parent" android:fillViewport="true"
+  xmlns:android="http://schemas.android.com/apk/res/android">
+    <LinearLayout android:orientation="vertical" android:scrollbars="vertical" android:layout_width="match_parent" android:layout_height="wrap_content" android:isScrollContainer="true">
+        <TextView android:id="@id/textDescription" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginLeft="2.0dp" android:layout_marginRight="2.0dp" android:text="@string/cheatDescription" />
+        <EditText android:id="@id/editDescription" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginLeft="2.0dp" android:layout_marginRight="2.0dp" android:inputType="text" android:imeOptions="actionDone" />
+        <TextView android:id="@id/textCode" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginLeft="2.0dp" android:layout_marginRight="2.0dp" android:text="@string/cheatCode" />
+        <EditText android:id="@id/cheatCodeEdit" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginLeft="2.0dp" android:layout_marginRight="2.0dp" android:inputType="textMultiLine" android:imeOptions="actionDone" />
+        <Spinner android:id="@id/cheatTypeSpinner" android:paddingBottom="5.0dp" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginLeft="2.0dp" android:layout_marginRight="2.0dp" />
+        <TableRow android:id="@id/tableRow3" android:paddingTop="0.0dp" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginLeft="2.0dp" android:layout_marginRight="2.0dp" android:measureWithLargestChild="true" style="?android:buttonBarStyle">
+            <Button android:id="@id/button_ok" android:layout_width="0.0dp" android:layout_height="wrap_content" android:layout_weight="1.0" style="?android:buttonBarButtonStyle" />
+            <Button android:id="@id/button_cancel" android:layout_width="0.0dp" android:layout_height="wrap_content" android:layout_weight="1.0" style="?android:buttonBarButtonStyle" />
+        </TableRow>
+    </LinearLayout>
+</ScrollView>

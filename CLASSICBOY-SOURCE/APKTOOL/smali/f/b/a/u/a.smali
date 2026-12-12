@@ -1,0 +1,214 @@
+.class public abstract Lf/b/a/u/a;
+.super Ljava/lang/Object;
+.source "SourceFile"
+
+
+# annotations
+.annotation system Ldalvik/annotation/MemberClasses;
+    value = {
+        Lf/b/a/u/a$a;,
+        Lf/b/a/u/a$b;
+    }
+.end annotation
+
+
+# instance fields
+.field public final a:I
+
+.field public final b:[I
+
+.field public final c:Lf/b/a/u/c;
+
+.field public final d:[[S
+
+.field public final e:[S
+
+.field public final f:[S
+
+.field public final g:[S
+
+.field public final h:[S
+
+.field public final i:[[S
+
+.field public final j:[[S
+
+.field public final k:[[S
+
+.field public final l:[S
+
+
+# direct methods
+.method public constructor <init>(I)V
+    .locals 6
+
+    const-class v0, S
+
+    invoke-direct {p0}, Ljava/lang/Object;-><init>()V
+
+    const/4 v1, 0x4
+
+    new-array v2, v1, [I
+
+    iput-object v2, p0, Lf/b/a/u/a;->b:[I
+
+    new-instance v2, Lf/b/a/u/c;
+
+    invoke-direct {v2}, Lf/b/a/u/c;-><init>()V
+
+    iput-object v2, p0, Lf/b/a/u/a;->c:Lf/b/a/u/c;
+
+    const/4 v2, 0x2
+
+    new-array v3, v2, [I
+
+    fill-array-data v3, :array_0
+
+    invoke-static {v0, v3}, Ljava/lang/reflect/Array;->newInstance(Ljava/lang/Class;[I)Ljava/lang/Object;
+
+    move-result-object v3
+
+    check-cast v3, [[S
+
+    iput-object v3, p0, Lf/b/a/u/a;->d:[[S
+
+    const/16 v3, 0xc
+
+    new-array v4, v3, [S
+
+    iput-object v4, p0, Lf/b/a/u/a;->e:[S
+
+    new-array v4, v3, [S
+
+    iput-object v4, p0, Lf/b/a/u/a;->f:[S
+
+    new-array v4, v3, [S
+
+    iput-object v4, p0, Lf/b/a/u/a;->g:[S
+
+    new-array v3, v3, [S
+
+    iput-object v3, p0, Lf/b/a/u/a;->h:[S
+
+    new-array v3, v2, [I
+
+    fill-array-data v3, :array_1
+
+    invoke-static {v0, v3}, Ljava/lang/reflect/Array;->newInstance(Ljava/lang/Class;[I)Ljava/lang/Object;
+
+    move-result-object v3
+
+    check-cast v3, [[S
+
+    iput-object v3, p0, Lf/b/a/u/a;->i:[[S
+
+    new-array v3, v2, [I
+
+    fill-array-data v3, :array_2
+
+    invoke-static {v0, v3}, Ljava/lang/reflect/Array;->newInstance(Ljava/lang/Class;[I)Ljava/lang/Object;
+
+    move-result-object v0
+
+    check-cast v0, [[S
+
+    iput-object v0, p0, Lf/b/a/u/a;->j:[[S
+
+    const/16 v0, 0xa
+
+    new-array v0, v0, [[S
+
+    new-array v3, v2, [S
+
+    const/4 v4, 0x0
+
+    aput-object v3, v0, v4
+
+    new-array v3, v2, [S
+
+    const/4 v4, 0x1
+
+    aput-object v3, v0, v4
+
+    new-array v3, v1, [S
+
+    aput-object v3, v0, v2
+
+    new-array v2, v1, [S
+
+    const/4 v3, 0x3
+
+    aput-object v2, v0, v3
+
+    const/16 v2, 0x8
+
+    new-array v3, v2, [S
+
+    aput-object v3, v0, v1
+
+    new-array v1, v2, [S
+
+    const/4 v3, 0x5
+
+    aput-object v1, v0, v3
+
+    const/16 v1, 0x10
+
+    new-array v3, v1, [S
+
+    const/4 v5, 0x6
+
+    aput-object v3, v0, v5
+
+    new-array v3, v1, [S
+
+    const/4 v5, 0x7
+
+    aput-object v3, v0, v5
+
+    const/16 v3, 0x20
+
+    new-array v5, v3, [S
+
+    aput-object v5, v0, v2
+
+    new-array v2, v3, [S
+
+    const/16 v3, 0x9
+
+    aput-object v2, v0, v3
+
+    iput-object v0, p0, Lf/b/a/u/a;->k:[[S
+
+    new-array v0, v1, [S
+
+    iput-object v0, p0, Lf/b/a/u/a;->l:[S
+
+    shl-int p1, v4, p1
+
+    sub-int/2addr p1, v4
+
+    iput p1, p0, Lf/b/a/u/a;->a:I
+
+    return-void
+
+    nop
+
+    :array_0
+    .array-data 4
+        0xc
+        0x10
+    .end array-data
+
+    :array_1
+    .array-data 4
+        0xc
+        0x10
+    .end array-data
+
+    :array_2
+    .array-data 4
+        0x4
+        0x40
+    .end array-data
+.end method

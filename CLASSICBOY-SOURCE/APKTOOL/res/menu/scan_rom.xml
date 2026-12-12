@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<menu
+  xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto">
+    <item android:icon="@drawable/ic_search" android:id="@id/action_search" android:title="@string/action_search" app:actionViewClass="androidx.appcompat.widget.SearchView" app:showAsAction="ifRoom|withText" />
+    <item android:icon="@drawable/ic_sd_card" android:id="@id/action_sd1" android:title="@string/menuItem_sd_card" app:showAsAction="ifRoom" />
+    <item android:icon="@drawable/ic_sd_card" android:id="@id/action_sd2" android:title="@string/menuItem_sd_card" app:showAsAction="ifRoom" />
+    <item android:icon="@drawable/ic_build" android:id="@id/action_settings" android:title="@string/text_settings" app:showAsAction="ifRoom" />
+    <item android:icon="@drawable/ic_undo" android:id="@id/action_reset" android:title="@string/text_reset" app:showAsAction="ifRoom" />
+</menu>

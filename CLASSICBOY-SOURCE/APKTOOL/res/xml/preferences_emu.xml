@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.preference.PreferenceScreen android:key="screenEmu"
+  xmlns:android="http://schemas.android.com/apk/res/android" xmlns:classicboy="http://schemas.android.com/apk/res-auto">
+    <androidx.preference.PreferenceCategory android:title="@string/categoryEmuOperate_title" android:key="categoryEmuOperate">
+        <com.portableandroid.lib_classicboy.preference.ResumePreference android:icon="@drawable/ic_play" android:title="@string/actionResume_title" android:key="actionResume" android:summary="@string/actionResume_summary" />
+        <androidx.preference.Preference android:icon="@drawable/ic_action_replay" android:title="@string/actionRestart_title" android:key="actionRestart" android:summary="@string/actionRestart_summary" />
+        <androidx.preference.Preference android:icon="@drawable/ic_action_replay" android:title="@string/actionStartCDIndex_title" android:key="actionStartCDIndex" android:summary="@string/actionStartCDIndex_summary" />
+        <androidx.preference.Preference android:icon="@drawable/ic_action_replay" android:title="@string/actionRestartSubsys_title" android:key="actionRestartSubsys" android:summary="@string/actionRestartSubsys_summary" />
+        <com.portableandroid.lib_classicboy.preference.PlayerMapPreference android:icon="@drawable/ic_action_group" android:title="@string/playerMap_title" android:key="playerControllerMap" android:summary="@string/playerMap_summary" />
+        <androidx.preference.Preference android:icon="@drawable/ic_game_settings" android:title="@string/screenGameSettings_title" android:key="actionGameSettings" android:summary="@string/screenGameSettings_summary" />
+        <androidx.preference.Preference android:icon="@drawable/ic_add_game" android:title="@string/scanRoms_contextAdd" android:key="actionGameForceAdd" />
+    </androidx.preference.PreferenceCategory>
+    <androidx.preference.PreferenceCategory android:title="@string/categoryEmuPlay_title" android:key="categoryEmuPath">
+        <com.portableandroid.lib_classicboy.preference.PathPreference android:icon="@drawable/ic_folder_special" android:title="@string/pathSelectedGame_title" android:key="pathSelectedGame" android:defaultValue="@string/pathSelectedGame_default" classicboy:selectionMode="3" />
+        <androidx.preference.Preference android:icon="@drawable/ic_import_game" android:title="@string/importGameBySAF_title" android:key="importGameBySAF" android:summary="@string/importGameBySAF_summary" />
+        <androidx.preference.Preference android:icon="@drawable/ic_access_time" android:title="@string/recentGames_title" android:key="recent10Games" android:summary="@string/recentGames_summary" />
+        <androidx.preference.CheckBoxPreference android:icon="@drawable/ic_filter_list" android:title="@string/applyRomFilter_title" android:key="applyRomFilter" android:summary="" android:defaultValue="true" />
+    </androidx.preference.PreferenceCategory>
+    <androidx.preference.PreferenceCategory android:title="@string/categorySettings_title" android:key="categoryEmuSettings">
+        <androidx.preference.Preference android:icon="@drawable/ic_controller" android:title="@string/screenInput_title" android:key="screenControllers" android:summary="@string/screenCoreInput_summary" />
+        <androidx.preference.Preference android:icon="@drawable/ic_advanced" android:title="@string/screenCoreSettings_title" android:key="screenAdvanced" android:summary="@string/screenCoreSettings_summary" />
+        <androidx.preference.Preference android:icon="@drawable/ic_memcard" android:title="@string/screenMemCard_title" android:key="screenMemCard" android:summary="@string/screenMemCard_summary" />
+        <androidx.preference.Preference android:icon="@drawable/ic_system_menu" android:title="@string/core_systemMenu_title" android:key="actionSystemMenu" android:summary="@string/core_systemMenu_summary" />
+    </androidx.preference.PreferenceCategory>
+    <androidx.preference.PreferenceCategory android:title="@string/categoryOther_title" android:key="categoryEmuOthers">
+        <androidx.preference.Preference android:icon="@drawable/ic_report_problem" android:title="@string/actionIssueReport_title" android:key="emuIssueReport" android:summary="@string/actionIssueReport_summary" />
+        <androidx.preference.Preference android:icon="@drawable/ic_about" android:title="@string/actionAbout_title" android:key="emuAbout" />
+        <com.portableandroid.lib_classicboy.preference.InfoPreference android:icon="@drawable/ic_about" android:title="@string/actionAbout_title" android:key="emuArtAbout" />
+    </androidx.preference.PreferenceCategory>
+</androidx.preference.PreferenceScreen>

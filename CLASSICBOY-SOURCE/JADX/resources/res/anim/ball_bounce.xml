@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<set xmlns:android="http://schemas.android.com/apk/res/android" android:fillAfter="false">
+    <translate
+        android:interpolator="@android:anim/bounce_interpolator"
+        android:duration="100"
+        android:repeatCount="3"
+        android:repeatMode="reverse"
+        android:fromYDelta="0%p"
+        android:toYDelta="-5%p"/>
+    <scale
+        android:duration="100"
+        android:pivotX="50%"
+        android:pivotY="50%"
+        android:repeatCount="3"
+        android:repeatMode="reverse"
+        android:fromXScale="1"
+        android:toXScale="1"
+        android:fromYScale="0.8"
+        android:toYScale="1"/>
+</set>

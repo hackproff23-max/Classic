@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout android:gravity="center_vertical" android:orientation="horizontal" android:descendantFocusability="blocksDescendants" android:layout_width="match_parent" android:layout_height="match_parent" android:minHeight="?android:listPreferredItemHeight"
+  xmlns:android="http://schemas.android.com/apk/res/android">
+    <RadioButton android:id="@id/slotSelected" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginRight="4.0dp" android:layout_marginEnd="4.0dp" />
+    <LinearLayout android:orientation="horizontal" android:background="@drawable/background_frame" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginLeft="4.0dp" android:layout_marginRight="4.0dp">
+        <LinearLayout android:layout_gravity="center_vertical" android:orientation="vertical" android:id="@id/slotDescPanel" android:layout_width="0.0dp" android:layout_height="wrap_content" android:layout_marginLeft="6.0dp" android:layout_marginTop="6.0dp" android:layout_marginBottom="6.0dp" android:layout_weight="1.0" android:layout_marginStart="6.0dp">
+            <TextView android:textAppearance="?android:textAppearanceMedium" android:textColor="?android:textColorPrimary" android:ellipsize="marquee" android:id="@id/slotTitle" android:fadingEdge="horizontal" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="title" android:singleLine="true" android:textIsSelectable="false" />
+            <TextView android:textAppearance="?android:textAppearanceSmall" android:textColor="?android:textColorSecondary" android:id="@id/slotSummary" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="summary" android:textIsSelectable="false" />
+        </LinearLayout>
+        <ImageView android:layout_gravity="center_vertical" android:id="@id/slotScreenshot" android:layout_width="120.0dp" android:layout_height="75.0dp" android:layout_marginLeft="4.0dp" android:layout_marginTop="6.0dp" android:layout_marginRight="4.0dp" android:layout_marginBottom="6.0dp" android:scaleType="fitCenter" />
+        <LinearLayout android:layout_gravity="center_vertical" android:orientation="vertical" android:id="@id/slotRatingPanel" android:padding="4.0dp" android:layout_width="wrap_content" android:layout_height="wrap_content">
+            <ImageButton android:id="@id/slotRating" android:layout_width="30.0dp" android:layout_height="30.0dp" android:contentDescription="@string/none" />
+        </LinearLayout>
+    </LinearLayout>
+</LinearLayout>

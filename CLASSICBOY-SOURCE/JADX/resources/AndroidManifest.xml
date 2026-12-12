@@ -1,0 +1,693 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+    android:versionCode="99"
+    android:versionName="6.3.2"
+    android:installLocation="auto"
+    android:compileSdkVersion="23"
+    android:compileSdkVersionCodename="6.0-2438415"
+    package="com.portableandroid.classicboy"
+    platformBuildVersionCode="23"
+    platformBuildVersionName="6.0-2438415">
+    <uses-sdk
+        android:minSdkVersion="18"
+        android:targetSdkVersion="29"/>
+    <uses-feature android:glEsVersion="0x20000"/>
+    <uses-feature
+        android:name="android.hardware.sensor.accelerometer"
+        android:required="false"/>
+    <uses-feature
+        android:name="android.hardware.bluetooth"
+        android:required="false"/>
+    <uses-feature
+        android:name="android.hardware.touchscreen"
+        android:required="false"/>
+    <uses-feature
+        android:name="android.hardware.gamepad"
+        android:required="false"/>
+    <uses-feature
+        android:name="android.software.leanback"
+        android:required="false"/>
+    <uses-permission android:name="android.permission.READ_EXTERNAL_STORAGE"/>
+    <uses-permission android:name="android.permission.WRITE_EXTERNAL_STORAGE"/>
+    <uses-permission android:name="android.permission.INTERNET"/>
+    <uses-permission android:name="android.permission.VIBRATE"/>
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE"/>
+    <uses-permission android:name="android.permission.BLUETOOTH"/>
+    <uses-permission android:name="android.permission.MODIFY_AUDIO_SETTINGS"/>
+    <uses-permission android:name="com.android.vending.BILLING"/>
+    <uses-permission android:name="com.android.providers.tv.permission.READ_EPG_DATA"/>
+    <uses-permission android:name="com.android.providers.tv.permission.WRITE_EPG_DATA"/>
+    <queries>
+        <intent>
+            <action android:name="android.intent.action.OPEN_DOCUMENT_TREE"/>
+        </intent>
+        <intent>
+            <action android:name="android.intent.action.OPEN_DOCUMENT"/>
+        </intent>
+    </queries>
+    <application
+        android:theme="@style/AppTheme.NoActionBar"
+        android:label="@string/app_name"
+        android:icon="@mipmap/ic_launcher"
+        android:name="com.portableandroid.classicboy.AppClassicboyDNqyeteLGQE"
+        android:exported="true"
+        android:launchMode="singleTask"
+        android:allowBackup="true"
+        android:logo="@drawable/app_logo"
+        android:hardwareAccelerated="true"
+        android:supportsRtl="true"
+        android:banner="@drawable/banner"
+        android:isGame="true"
+        android:networkSecurityConfig="@xml/network_security_config"
+        android:roundIcon="@mipmap/ic_launcher_round"
+        android:appComponentFactory="androidx.core.app.CoreComponentFactory"
+        android:requestLegacyExternalStorage="true">
+        <provider
+            android:name="androidx.core.content.FileProvider"
+            android:exported="false"
+            android:authorities="com.portableandroid.classicboy.fileprovider"
+            android:grantUriPermissions="true">
+            <meta-data
+                android:name="android.support.FILE_PROVIDER_PATHS"
+                android:resource="@xml/filepaths"/>
+        </provider>
+        <activity
+            android:theme="@style/AppTheme.FullScreen.Black"
+            android:label="@string/app_name"
+            android:name="com.portableandroid.classicboy.SplashActivity"
+            android:exported="true">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN"/>
+                <category android:name="android.intent.category.LAUNCHER"/>
+                <category android:name="android.intent.category.LEANBACK_LAUNCHER"/>
+                <category android:name="tv.ouya.intent.category.GAME"/>
+            </intent-filter>
+            <intent-filter>
+                <action android:name="android.intent.action.VIEW"/>
+                <category android:name="android.intent.category.DEFAULT"/>
+                <category android:name="android.intent.category.BROWSABLE"/>
+                <data android:host="*"/>
+                <data android:scheme="file"/>
+                <data android:scheme="content"/>
+                <data android:mimeType="*/*"/>
+                <data android:pathPattern=".*\\.emu"/>
+                <data android:pathPattern=".*\\..*\\.emu"/>
+                <data android:pathPattern=".*\\..*\\..*\\.emu"/>
+                <data android:pathPattern=".*\\..*\\..*\\..*\\.emu"/>
+                <data android:pathPattern=".*\\.EMU"/>
+                <data android:pathPattern=".*\\..*\\.EMU"/>
+                <data android:pathPattern=".*\\..*\\..*\\.EMU"/>
+                <data android:pathPattern=".*\\..*\\..*\\..*\\.EMU"/>
+                <data android:pathPattern=".*\\.n64"/>
+                <data android:pathPattern=".*\\..*\\.n64"/>
+                <data android:pathPattern=".*\\..*\\..*\\.n64"/>
+                <data android:pathPattern=".*\\..*\\..*\\..*\\.n64"/>
+                <data android:pathPattern=".*\\.N64"/>
+                <data android:pathPattern=".*\\..*\\.N64"/>
+                <data android:pathPattern=".*\\..*\\..*\\.N64"/>
+                <data android:pathPattern=".*\\..*\\..*\\..*\\.N64"/>
+                <data android:pathPattern=".*\\.v64"/>
+                <data android:pathPattern=".*\\..*\\.v64"/>
+                <data android:pathPattern=".*\\..*\\..*\\.v64"/>
+                <data android:pathPattern=".*\\..*\\..*\\..*\\.v64"/>
+                <data android:pathPattern=".*\\.V64"/>
+                <data android:pathPattern=".*\\..*\\.V64"/>
+                <data android:pathPattern=".*\\..*\\..*\\.V64"/>
+                <data android:pathPattern=".*\\..*\\..*\\..*\\.V64"/>
+                <data android:pathPattern=".*\\.z64"/>
+                <data android:pathPattern=".*\\..*\\.z64"/>
+                <data android:pathPattern=".*\\..*\\..*\\.z64"/>
+                <data android:pathPattern=".*\\..*\\..*\\..*\\.z64"/>
+                <data android:pathPattern=".*\\.Z64"/>
+                <data android:pathPattern=".*\\..*\\.Z64"/>
+                <data android:pathPattern=".*\\..*\\..*\\.Z64"/>
+                <data android:pathPattern=".*\\..*\\..*\\..*\\.Z64"/>
+                <data android:pathPattern=".*\\.gba"/>
+                <data android:pathPattern=".*\\..*\\.gba"/>
+                <data android:pathPattern=".*\\..*\\..*\\.gba"/>
+                <data android:pathPattern=".*\\..*\\..*\\..*\\.gba"/>
+                <data android:pathPattern=".*\\.GBA"/>
+                <data android:pathPattern=".*\\..*\\.GBA"/>
+                <data android:pathPattern=".*\\..*\\..*\\.GBA"/>
+                <data android:pathPattern=".*\\..*\\..*\\..*\\.GBA"/>
+                <data android:pathPattern=".*\\.gbc"/>
+                <data android:pathPattern=".*\\..*\\.gbc"/>
+                <data android:pathPattern=".*\\..*\\..*\\.gbc"/>
+                <data android:pathPattern=".*\\..*\\..*\\..*\\.gbc"/>
+                <data android:pathPattern=".*\\.GBC"/>
+                <data android:pathPattern=".*\\..*\\.GBC"/>
+                <data android:pathPattern=".*\\..*\\..*\\.GBC"/>
+                <data android:pathPattern=".*\\..*\\..*\\..*\\.GBC"/>
+                <data android:pathPattern=".*\\.gb"/>
+                <data android:pathPattern=".*\\..*\\.gb"/>
+                <data android:pathPattern=".*\\..*\\..*\\.gb"/>
+                <data android:pathPattern=".*\\..*\\..*\\..*\\.gb"/>
+                <data android:pathPattern=".*\\.GB"/>
+                <data android:pathPattern=".*\\..*\\.GB"/>
+                <data android:pathPattern=".*\\..*\\..*\\.GB"/>
+                <data android:pathPattern=".*\\..*\\..*\\..*\\.GB"/>
+                <data android:pathPattern=".*\\.smc"/>
+                <data android:pathPattern=".*\\..*\\.smc"/>
+                <data android:pathPattern=".*\\..*\\..*\\.smc"/>
+                <data android:pathPattern=".*\\..*\\..*\\..*\\.smc"/>
+                <data android:pathPattern=".*\\.SMC"/>
+                <data android:pathPattern=".*\\..*\\.SMC"/>
+                <data android:pathPattern=".*\\..*\\..*\\.SMC"/>
+                <data android:pathPattern=".*\\..*\\..*\\..*\\.SMC"/>
+                <data android:pathPattern=".*\\.sfc"/>
+                <data android:pathPattern=".*\\..*\\.sfc"/>
+                <data android:pathPattern=".*\\..*\\..*\\.sfc"/>
+                <data android:pathPattern=".*\\..*\\..*\\..*\\.sfc"/>
+                <data android:pathPattern=".*\\.SFC"/>
+                <data android:pathPattern=".*\\..*\\.SFC"/>
+                <data android:pathPattern=".*\\..*\\..*\\.SFC"/>
+                <data android:pathPattern=".*\\..*\\..*\\..*\\.SFC"/>
+                <data android:pathPattern=".*\\.nes"/>
+                <data android:pathPattern=".*\\..*\\.nes"/>
+                <data android:pathPattern=".*\\..*\\..*\\.nes"/>
+                <data android:pathPattern=".*\\..*\\..*\\..*\\.nes"/>
+                <data android:pathPattern=".*\\.NES"/>
+                <data android:pathPattern=".*\\..*\\.NES"/>
+                <data android:pathPattern=".*\\..*\\..*\\.NES"/>
+                <data android:pathPattern=".*\\..*\\..*\\..*\\.NES"/>
+                <data android:pathPattern=".*\\.fds"/>
+                <data android:pathPattern=".*\\..*\\.fds"/>
+                <data android:pathPattern=".*\\..*\\..*\\.fds"/>
+                <data android:pathPattern=".*\\..*\\..*\\..*\\.fds"/>
+                <data android:pathPattern=".*\\.FDS"/>
+                <data android:pathPattern=".*\\..*\\.FDS"/>
+                <data android:pathPattern=".*\\..*\\..*\\.FDS"/>
+                <data android:pathPattern=".*\\..*\\..*\\..*\\.FDS"/>
+                <data android:pathPattern=".*\\.md"/>
+                <data android:pathPattern=".*\\..*\\.md"/>
+                <data android:pathPattern=".*\\..*\\..*\\.md"/>
+                <data android:pathPattern=".*\\..*\\..*\\..*\\.md"/>
+                <data android:pathPattern=".*\\.MD"/>
+                <data android:pathPattern=".*\\..*\\.MD"/>
+                <data android:pathPattern=".*\\..*\\..*\\.MD"/>
+                <data android:pathPattern=".*\\..*\\..*\\..*\\.MD"/>
+                <data android:pathPattern=".*\\.smd"/>
+                <data android:pathPattern=".*\\..*\\.smd"/>
+                <data android:pathPattern=".*\\..*\\..*\\.smd"/>
+                <data android:pathPattern=".*\\..*\\..*\\..*\\.smd"/>
+                <data android:pathPattern=".*\\.SMD"/>
+                <data android:pathPattern=".*\\..*\\.SMD"/>
+                <data android:pathPattern=".*\\..*\\..*\\.SMD"/>
+                <data android:pathPattern=".*\\..*\\..*\\..*\\.SMD"/>
+                <data android:pathPattern=".*\\.sms"/>
+                <data android:pathPattern=".*\\..*\\.sms"/>
+                <data android:pathPattern=".*\\..*\\..*\\.sms"/>
+                <data android:pathPattern=".*\\..*\\..*\\..*\\.sms"/>
+                <data android:pathPattern=".*\\.SMS"/>
+                <data android:pathPattern=".*\\..*\\.SMS"/>
+                <data android:pathPattern=".*\\..*\\..*\\.SMS"/>
+                <data android:pathPattern=".*\\..*\\..*\\..*\\.SMS"/>
+                <data android:pathPattern=".*\\.gg"/>
+                <data android:pathPattern=".*\\..*\\.gg"/>
+                <data android:pathPattern=".*\\..*\\..*\\.gg"/>
+                <data android:pathPattern=".*\\..*\\..*\\..*\\.gg"/>
+                <data android:pathPattern=".*\\.GG"/>
+                <data android:pathPattern=".*\\..*\\.GG"/>
+                <data android:pathPattern=".*\\..*\\..*\\.GG"/>
+                <data android:pathPattern=".*\\..*\\..*\\..*\\.GG"/>
+                <data android:pathPattern=".*\\.zip"/>
+                <data android:pathPattern=".*\\..*\\.zip"/>
+                <data android:pathPattern=".*\\..*\\..*\\.zip"/>
+                <data android:pathPattern=".*\\..*\\..*\\..*\\.zip"/>
+                <data android:pathPattern=".*\\.ZIP"/>
+                <data android:pathPattern=".*\\..*\\.ZIP"/>
+                <data android:pathPattern=".*\\..*\\..*\\.ZIP"/>
+                <data android:pathPattern=".*\\..*\\..*\\..*\\.ZIP"/>
+                <data android:pathPattern=".*\\.7z"/>
+                <data android:pathPattern=".*\\..*\\.7z"/>
+                <data android:pathPattern=".*\\..*\\..*\\.7z"/>
+                <data android:pathPattern=".*\\..*\\..*\\..*\\.7z"/>
+                <data android:pathPattern=".*\\.7Z"/>
+                <data android:pathPattern=".*\\..*\\.7Z"/>
+                <data android:pathPattern=".*\\..*\\..*\\.7Z"/>
+                <data android:pathPattern=".*\\..*\\..*\\..*\\.7Z"/>
+                <data android:pathPattern=".*\\.gz"/>
+                <data android:pathPattern=".*\\..*\\.gz"/>
+                <data android:pathPattern=".*\\..*\\..*\\.gz"/>
+                <data android:pathPattern=".*\\..*\\..*\\..*\\.gz"/>
+                <data android:pathPattern=".*\\.GZ"/>
+                <data android:pathPattern=".*\\..*\\.GZ"/>
+                <data android:pathPattern=".*\\..*\\..*\\.GZ"/>
+                <data android:pathPattern=".*\\..*\\..*\\..*\\.GZ"/>
+                <data android:pathPattern=".*\\.rar"/>
+                <data android:pathPattern=".*\\..*\\.rar"/>
+                <data android:pathPattern=".*\\..*\\..*\\.rar"/>
+                <data android:pathPattern=".*\\..*\\..*\\..*\\.rar"/>
+                <data android:pathPattern=".*\\.RAR"/>
+                <data android:pathPattern=".*\\..*\\.RAR"/>
+                <data android:pathPattern=".*\\..*\\..*\\.RAR"/>
+                <data android:pathPattern=".*\\..*\\..*\\..*\\.RAR"/>
+                <data android:pathPattern=".*\\.jar"/>
+                <data android:pathPattern=".*\\..*\\.jar"/>
+                <data android:pathPattern=".*\\..*\\..*\\.jar"/>
+                <data android:pathPattern=".*\\..*\\..*\\..*\\.jar"/>
+                <data android:pathPattern=".*\\.JAR"/>
+                <data android:pathPattern=".*\\..*\\.JAR"/>
+                <data android:pathPattern=".*\\..*\\..*\\.JAR"/>
+                <data android:pathPattern=".*\\..*\\..*\\..*\\.JAR"/>
+                <data android:pathPattern=".*\\.arj"/>
+                <data android:pathPattern=".*\\..*\\.arj"/>
+                <data android:pathPattern=".*\\..*\\..*\\.arj"/>
+                <data android:pathPattern=".*\\..*\\..*\\..*\\.arj"/>
+                <data android:pathPattern=".*\\.bz2"/>
+                <data android:pathPattern=".*\\..*\\.bz2"/>
+                <data android:pathPattern=".*\\..*\\..*\\.bz2"/>
+                <data android:pathPattern=".*\\..*\\..*\\..*\\.bz2"/>
+                <data android:pathPattern=".*\\.BZ2"/>
+                <data android:pathPattern=".*\\..*\\.BZ2"/>
+                <data android:pathPattern=".*\\..*\\..*\\.BZ2"/>
+                <data android:pathPattern=".*\\..*\\..*\\..*\\.BZ2"/>
+                <data android:pathPattern=".*\\.cab"/>
+                <data android:pathPattern=".*\\..*\\.cab"/>
+                <data android:pathPattern=".*\\..*\\..*\\.cab"/>
+                <data android:pathPattern=".*\\..*\\..*\\..*\\.cab"/>
+                <data android:pathPattern=".*\\.dmg"/>
+                <data android:pathPattern=".*\\..*\\.dmg"/>
+                <data android:pathPattern=".*\\..*\\..*\\.dmg"/>
+                <data android:pathPattern=".*\\..*\\..*\\..*\\.dmg"/>
+                <data android:pathPattern=".*\\.xpi"/>
+                <data android:pathPattern=".*\\..*\\.xpi"/>
+                <data android:pathPattern=".*\\..*\\..*\\.xpi"/>
+                <data android:pathPattern=".*\\..*\\..*\\..*\\.xpi"/>
+                <data android:pathPattern=".*\\.XPI"/>
+                <data android:pathPattern=".*\\..*\\.XPI"/>
+                <data android:pathPattern=".*\\..*\\..*\\.XPI"/>
+                <data android:pathPattern=".*\\..*\\..*\\..*\\.XPI"/>
+                <data android:pathPattern=".*\\.r00"/>
+                <data android:pathPattern=".*\\..*\\.r00"/>
+                <data android:pathPattern=".*\\..*\\..*\\.r00"/>
+                <data android:pathPattern=".*\\..*\\..*\\..*\\.r00"/>
+                <data android:pathPattern=".*\\.R00"/>
+                <data android:pathPattern=".*\\..*\\.R00"/>
+                <data android:pathPattern=".*\\..*\\..*\\.R00"/>
+                <data android:pathPattern=".*\\..*\\..*\\..*\\.R00"/>
+                <data android:pathPattern=".*\\.bzip2"/>
+                <data android:pathPattern=".*\\..*\\.bzip2"/>
+                <data android:pathPattern=".*\\..*\\..*\\.bzip2"/>
+                <data android:pathPattern=".*\\..*\\..*\\..*\\.bzip2"/>
+                <data android:pathPattern=".*\\.BZIP2"/>
+                <data android:pathPattern=".*\\..*\\.BZIP2"/>
+                <data android:pathPattern=".*\\..*\\..*\\.BZIP2"/>
+                <data android:pathPattern=".*\\..*\\..*\\..*\\.BZIP2"/>
+                <data android:pathPattern=".*\\.tbz2"/>
+                <data android:pathPattern=".*\\..*\\.tbz2"/>
+                <data android:pathPattern=".*\\..*\\..*\\.tbz2"/>
+                <data android:pathPattern=".*\\..*\\..*\\..*\\.tbz2"/>
+                <data android:pathPattern=".*\\.TBZ2"/>
+                <data android:pathPattern=".*\\..*\\.TBZ2"/>
+                <data android:pathPattern=".*\\..*\\..*\\.TBZ2"/>
+                <data android:pathPattern=".*\\..*\\..*\\..*\\.TBZ2"/>
+                <data android:pathPattern=".*\\.tbz"/>
+                <data android:pathPattern=".*\\..*\\.tbz"/>
+                <data android:pathPattern=".*\\..*\\..*\\.tbz"/>
+                <data android:pathPattern=".*\\..*\\..*\\..*\\.tbz"/>
+                <data android:pathPattern=".*\\.TBZ"/>
+                <data android:pathPattern=".*\\..*\\.TBZ"/>
+                <data android:pathPattern=".*\\..*\\..*\\.TBZ"/>
+                <data android:pathPattern=".*\\..*\\..*\\..*\\.TBZ"/>
+                <data android:pathPattern=".*\\.z"/>
+                <data android:pathPattern=".*\\..*\\.z"/>
+                <data android:pathPattern=".*\\..*\\..*\\.z"/>
+                <data android:pathPattern=".*\\..*\\..*\\..*\\.z"/>
+                <data android:pathPattern=".*\\.Z"/>
+                <data android:pathPattern=".*\\..*\\.Z"/>
+                <data android:pathPattern=".*\\..*\\..*\\.Z"/>
+                <data android:pathPattern=".*\\..*\\..*\\..*\\.Z"/>
+                <data android:pathPattern=".*\\.arc"/>
+                <data android:pathPattern=".*\\..*\\.arc"/>
+                <data android:pathPattern=".*\\..*\\..*\\.arc"/>
+                <data android:pathPattern=".*\\..*\\..*\\..*\\.arc"/>
+                <data android:pathPattern=".*\\.lha"/>
+                <data android:pathPattern=".*\\.lz"/>
+                <data android:pathPattern=".*\\.lzh"/>
+                <data android:pathPattern=".*\\.lzma"/>
+                <data android:pathPattern=".*\\.lzo"/>
+                <data android:pathPattern=".*\\.lzx"/>
+                <data android:pathPattern=".*\\.pea"/>
+                <data android:pathPattern=".*\\.zoo"/>
+                <data android:pathPattern=".*\\.sit"/>
+                <data android:pathPattern=".*\\.sitx"/>
+                <data android:pathPattern=".*\\.tgz"/>
+                <data android:pathPattern=".*\\.TGZ"/>
+                <data android:pathPattern=".*\\.tlz"/>
+                <data android:pathPattern=".*\\.bin"/>
+                <data android:pathPattern=".*\\..*\\.bin"/>
+                <data android:pathPattern=".*\\..*\\..*\\.bin"/>
+                <data android:pathPattern=".*\\..*\\..*\\..*\\.bin"/>
+                <data android:pathPattern=".*\\.BIN"/>
+                <data android:pathPattern=".*\\..*\\.BIN"/>
+                <data android:pathPattern=".*\\..*\\..*\\.BIN"/>
+                <data android:pathPattern=".*\\..*\\..*\\..*\\.BIN"/>
+                <data android:pathPattern=".*\\.rom"/>
+                <data android:pathPattern=".*\\..*\\.rom"/>
+                <data android:pathPattern=".*\\..*\\..*\\.rom"/>
+                <data android:pathPattern=".*\\..*\\..*\\..*\\.rom"/>
+                <data android:pathPattern=".*\\.ROM"/>
+                <data android:pathPattern=".*\\..*\\.ROM"/>
+                <data android:pathPattern=".*\\..*\\..*\\.ROM"/>
+                <data android:pathPattern=".*\\..*\\..*\\..*\\.ROM"/>
+            </intent-filter>
+        </activity>
+        <activity
+            android:theme="@style/AppTheme.NoActionBar.Transparent"
+            android:label="@string/app_name"
+            android:name="com.portableandroid.classicboy.MainActivity"
+            android:exported="false"
+            android:launchMode="singleTop"
+            android:screenOrientation="sensor"
+            android:windowSoftInputMode="adjustPan"/>
+        <meta-data
+            android:name="isGame"
+            android:value="true"/>
+        <activity
+            android:theme="@style/AppTheme.FullScreen.Black"
+            android:name="com.portableandroid.lib_classicboy.BaseEntryActivity"
+            android:exported="true">
+            <intent-filter>
+                <action android:name=".BaseEntryActivity"/>
+                <category android:name="android.intent.category.DEFAULT"/>
+            </intent-filter>
+        </activity>
+        <activity
+            android:theme="@style/AppTheme.FullScreen.Black"
+            android:label="@string/app_name"
+            android:name="com.portableandroid.lib_classicboy.BaseSplashActivity"
+            android:exported="true">
+            <intent-filter>
+                <action android:name=".BaseSplashActivity"/>
+                <category android:name="android.intent.category.DEFAULT"/>
+            </intent-filter>
+        </activity>
+        <activity
+            android:theme="@style/AppTheme.NoActionBar.Transparent"
+            android:label="@string/app_name"
+            android:name="com.portableandroid.lib_classicboy.BaseMainActivity"
+            android:exported="false"
+            android:launchMode="singleTop"
+            android:screenOrientation="sensor"
+            android:windowSoftInputMode="adjustPan"/>
+        <activity
+            android:theme="@style/AppTheme.NoActionBar"
+            android:name="com.portableandroid.lib_classicboy.MainMenuActivity"
+            android:exported="false">
+            <intent-filter>
+                <action android:name=".MainMenuActivity"/>
+                <category android:name="android.intent.category.DEFAULT"/>
+            </intent-filter>
+        </activity>
+        <activity
+            android:theme="@style/AppTheme.NoActionBar"
+            android:name="com.portableandroid.lib_classicboy.EmuCloudActivity"
+            android:exported="false">
+            <intent-filter>
+                <action android:name=".EmuCloudActivity"/>
+                <category android:name="android.intent.category.DEFAULT"/>
+            </intent-filter>
+        </activity>
+        <activity
+            android:theme="@style/AppTheme.Dialog"
+            android:name="com.portableandroid.lib_classicboy.EmuCloudDelActivity"
+            android:exported="false">
+            <intent-filter>
+                <action android:name=".EmuCloudDelActivity"/>
+                <category android:name="android.intent.category.DEFAULT"/>
+            </intent-filter>
+        </activity>
+        <activity
+            android:name="com.portableandroid.lib_classicboy.SettingsActivity"
+            android:exported="false">
+            <intent-filter>
+                <action android:name=".SettingsActivity"/>
+                <category android:name="android.intent.category.DEFAULT"/>
+            </intent-filter>
+        </activity>
+        <activity
+            android:name="com.portableandroid.lib_classicboy.SettingsInputActivity"
+            android:exported="false">
+            <intent-filter>
+                <action android:name=".action.SettingsInputActivity"/>
+                <category android:name="android.intent.category.DEFAULT"/>
+            </intent-filter>
+        </activity>
+        <activity
+            android:name="com.portableandroid.lib_classicboy.SettingsInputTpActivity"
+            android:exported="false">
+            <intent-filter>
+                <action android:name=".action.SettingsInputTpActivity"/>
+                <category android:name="android.intent.category.DEFAULT"/>
+            </intent-filter>
+        </activity>
+        <activity
+            android:theme="@style/AppTheme.Dialog"
+            android:name="com.portableandroid.lib_classicboy.AboutActivity"
+            android:exported="false">
+            <intent-filter>
+                <action android:name=".AboutActivity"/>
+                <category android:name="android.intent.category.DEFAULT"/>
+            </intent-filter>
+        </activity>
+        <activity
+            android:theme="@style/AppTheme.Dialog"
+            android:name="com.portableandroid.lib_classicboy.LogActivity"
+            android:exported="false">
+            <intent-filter>
+                <action android:name=".LogActivity"/>
+                <category android:name="android.intent.category.DEFAULT"/>
+            </intent-filter>
+        </activity>
+        <activity
+            android:name="com.portableandroid.lib_classicboy.BrowserActivity"
+            android:exported="false">
+            <intent-filter>
+                <action android:name=".BrowserActivity"/>
+                <category android:name="android.intent.category.DEFAULT"/>
+            </intent-filter>
+        </activity>
+        <activity
+            android:name="com.portableandroid.lib_classicboy.PurchaseActivity"
+            android:exported="false">
+            <intent-filter>
+                <action android:name=".PurchaseActivity"/>
+                <category android:name="android.intent.category.DEFAULT"/>
+            </intent-filter>
+        </activity>
+        <activity
+            android:name="com.portableandroid.lib_classicboy.EmuMenuActivity"
+            android:exported="false">
+            <intent-filter>
+                <action android:name=".EmuMenuActivity"/>
+                <category android:name="android.intent.category.DEFAULT"/>
+            </intent-filter>
+        </activity>
+        <activity
+            android:name="com.portableandroid.lib_classicboy.EmuMenuGameSettingsActivity"
+            android:exported="false">
+            <intent-filter>
+                <action android:name=".action.EmuMenuGameSettingsActivity"/>
+                <category android:name="android.intent.category.DEFAULT"/>
+            </intent-filter>
+        </activity>
+        <activity
+            android:name="com.portableandroid.lib_classicboy.EmuMenuControllerActivity"
+            android:exported="false">
+            <intent-filter>
+                <action android:name=".action.EmuMenuControllerActivity"/>
+                <category android:name="android.intent.category.DEFAULT"/>
+            </intent-filter>
+        </activity>
+        <activity
+            android:name="com.portableandroid.lib_classicboy.EmuMenuAdvancedActivity"
+            android:exported="false">
+            <intent-filter>
+                <action android:name=".action.EmuMenuAdvancedActivity"/>
+                <category android:name="android.intent.category.DEFAULT"/>
+            </intent-filter>
+        </activity>
+        <activity
+            android:name="com.portableandroid.lib_classicboy.EmuMenuMemCardActivity"
+            android:exported="false">
+            <intent-filter>
+                <action android:name=".action.EmuMenuMemCardActivity"/>
+                <category android:name="android.intent.category.DEFAULT"/>
+            </intent-filter>
+        </activity>
+        <activity
+            android:name="com.portableandroid.lib_classicboy.InputMenuActivity"
+            android:exported="false"
+            android:uiOptions="splitActionBarWhenNarrow">
+            <meta-data
+                android:name="android.support.UI_OPTIONS"
+                android:value="splitActionBarWhenNarrow"/>
+            <intent-filter>
+                <action android:name=".action.InputMenuActivity"/>
+                <category android:name="android.intent.category.DEFAULT"/>
+            </intent-filter>
+        </activity>
+        <activity
+            android:name="com.portableandroid.lib_classicboy.controllers.InputMapActivity"
+            android:exported="false"
+            android:uiOptions="splitActionBarWhenNarrow">
+            <meta-data
+                android:name="android.support.UI_OPTIONS"
+                android:value="splitActionBarWhenNarrow"/>
+            <intent-filter>
+                <action android:name=".action.controllers.InputMapActivity"/>
+                <category android:name="android.intent.category.DEFAULT"/>
+            </intent-filter>
+        </activity>
+        <activity
+            android:name="com.portableandroid.lib_classicboy.controllers.mapping.TouchMapActivity"
+            android:exported="false">
+            <intent-filter>
+                <action android:name=".controllers.mapping.TouchMapActivity"/>
+                <category android:name="android.intent.category.DEFAULT"/>
+            </intent-filter>
+        </activity>
+        <activity
+            android:name="com.portableandroid.lib_classicboy.controllers.mapping.GestureMapActivity"
+            android:exported="false">
+            <intent-filter>
+                <action android:name=".action.controllers.mapping.GestureMapActivity"/>
+                <category android:name="android.intent.category.DEFAULT"/>
+            </intent-filter>
+        </activity>
+        <activity
+            android:name="com.portableandroid.lib_classicboy.controllers.mapping.GestureSettingsActivity"
+            android:exported="false">
+            <intent-filter>
+                <action android:name=".action.controllers.mapping.GestureSettingsActivity"/>
+                <category android:name="android.intent.category.DEFAULT"/>
+            </intent-filter>
+        </activity>
+        <activity
+            android:name="com.portableandroid.lib_classicboy.controllers.mapping.SensorSettingsActivity"
+            android:exported="false">
+            <intent-filter>
+                <action android:name=".action.controllers.mapping.SensorSettingsActivity"/>
+                <category android:name="android.intent.category.DEFAULT"/>
+            </intent-filter>
+        </activity>
+        <activity
+            android:name="com.portableandroid.lib_classicboy.controllers.InputDebugActivity"
+            android:exported="false">
+            <intent-filter>
+                <action android:name=".controllers.InputDebugActivity"/>
+                <category android:name="android.intent.category.DEFAULT"/>
+            </intent-filter>
+        </activity>
+        <activity
+            android:name="com.portableandroid.lib_classicboy.CheatsActivity"
+            android:exported="false">
+            <intent-filter>
+                <action android:name=".CheatsActivity"/>
+                <category android:name="android.intent.category.DEFAULT"/>
+            </intent-filter>
+        </activity>
+        <activity
+            android:theme="@style/AppTheme.Dialog"
+            android:name="com.portableandroid.lib_classicboy.SlotsActivity"
+            android:exported="false">
+            <intent-filter>
+                <action android:name=".SlotsActivity"/>
+                <category android:name="android.intent.category.DEFAULT"/>
+            </intent-filter>
+        </activity>
+        <activity
+            android:theme="@style/AppTheme.FullScreen.Black"
+            android:name="com.portableandroid.lib_classicboy.GameActivity"
+            android:configChanges="navigation|keyboardHidden|keyboard">
+            <intent-filter>
+                <action android:name=".GameActivity"/>
+                <category android:name="android.intent.category.DEFAULT"/>
+            </intent-filter>
+        </activity>
+        <activity
+            android:theme="@style/AppTheme.FullScreen.Black"
+            android:name="com.portableandroid.lib_classicboy.GameProActivity"
+            android:process=":com.portableandroid.lib_classicboy.GameProActivity"
+            android:configChanges="navigation|keyboardHidden|keyboard">
+            <intent-filter>
+                <action android:name=".GameActivity"/>
+                <category android:name="android.intent.category.DEFAULT"/>
+            </intent-filter>
+        </activity>
+        <activity
+            android:theme="@style/AppTheme.NoActionBar.Transparent"
+            android:label="@string/activityScanRoms_title"
+            android:name="com.portableandroid.lib_classicboy.ScanRomsActivity"
+            android:exported="false"
+            android:launchMode="singleTop"
+            android:screenOrientation="sensor"
+            android:windowSoftInputMode="adjustPan">
+            <intent-filter>
+                <action android:name=".ScanRomsActivity"/>
+                <category android:name="android.intent.category.DEFAULT"/>
+            </intent-filter>
+        </activity>
+        <activity
+            android:name="com.portableandroid.lib_classicboy.LibraryActivity"
+            android:exported="false"
+            android:launchMode="singleTop">
+            <intent-filter>
+                <action android:name=".LibraryActivity"/>
+                <category android:name="android.intent.category.DEFAULT"/>
+            </intent-filter>
+        </activity>
+        <activity
+            android:theme="@style/AppTheme.Dialog"
+            android:name="com.portableandroid.lib_classicboy.CustomListActivity"
+            android:exported="false"/>
+        <activity
+            android:theme="@style/AppTheme.Dialog.NoActionBar"
+            android:name="com.portableandroid.lib_classicboy.TipsActivity"
+            android:exported="false"/>
+        <service
+            android:name="com.portableandroid.lib_classicboy.ScanRomsService"
+            android:exported="false"/>
+        <service
+            android:name="com.portableandroid.lib_classicboy.ExtractFilesService"
+            android:exported="false"/>
+        <service
+            android:name="com.portableandroid.lib_classicboy.ExtractRomsService"
+            android:exported="false"/>
+        <provider
+            android:name="com.squareup.picasso.PicassoProvider"
+            android:exported="false"
+            android:authorities="com.portableandroid.classicboy.com.squareup.picasso"/>
+        <activity
+            android:theme="@android:style/Theme.Translucent.NoTitleBar"
+            android:name="com.google.android.gms.common.api.GoogleApiActivity"
+            android:exported="false"/>
+        <meta-data
+            android:name="com.google.android.gms.version"
+            android:value="@integer/google_play_services_version"/>
+        <provider
+            android:name="androidx.lifecycle.ProcessLifecycleOwnerInitializer"
+            android:exported="false"
+            android:multiprocess="true"
+            android:authorities="com.portableandroid.classicboy.lifecycle-process"/>
+        <service
+            android:name="androidx.room.MultiInstanceInvalidationService"
+            android:exported="false"
+            android:directBootAware="true"/>
+        <meta-data
+            android:name="com.google.android.play.billingclient.version"
+            android:value="4.0.0"/>
+        <activity
+            android:theme="@android:style/Theme.Translucent.NoTitleBar"
+            android:name="com.android.billingclient.api.ProxyBillingActivity"
+            android:exported="false"
+            android:configChanges="screenSize|screenLayout|orientation|keyboardHidden|keyboard"/>
+        <meta-data
+            android:name="com.android.stamp.source"
+            android:value="https://play.google.com/store"/>
+        <meta-data
+            android:name="com.android.stamp.type"
+            android:value="STAMP_TYPE_DISTRIBUTION_APK"/>
+    </application>
+</manifest>

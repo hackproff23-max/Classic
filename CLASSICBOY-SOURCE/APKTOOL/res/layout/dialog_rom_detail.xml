@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView android:id="@id/romDetailView" android:padding="2.0dp" android:focusable="true" android:focusableInTouchMode="true" android:layout_width="match_parent" android:layout_height="match_parent" android:fillViewport="true"
+  xmlns:android="http://schemas.android.com/apk/res/android">
+    <LinearLayout android:orientation="vertical" android:id="@id/dialogLayout" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_margin="8.0dp">
+        <ImageView android:gravity="center" android:id="@id/imageRomBoxArt" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_margin="5.0dp" android:scaleType="fitCenter" android:adjustViewBounds="true" />
+        <LinearLayout android:layout_gravity="center" android:orientation="vertical" android:id="@id/primaryText" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_margin="5.0dp">
+            <TextView android:textAppearance="?android:textAppearanceMedium" android:textStyle="normal" android:ellipsize="marquee" android:gravity="center_vertical" android:id="@id/textGameTitle" android:fadingEdge="horizontal" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginBottom="8.0dp" android:text="" android:maxLines="2" android:singleLine="false" />
+            <TableRow android:layout_width="match_parent" android:layout_height="wrap_content">
+                <TextView android:textAppearance="?android:textAppearanceSmall" android:textColor="@android:color/primary_text_dark" android:ellipsize="marquee" android:id="@id/textRomTypeTitle" android:fadingEdge="horizontal" android:layout_width="0.0dp" android:layout_height="wrap_content" android:text="@string/text_category" android:singleLine="true" android:layout_weight="1.0" />
+                <TextView android:textAppearance="?android:textAppearanceSmall" android:ellipsize="marquee" android:id="@id/textRomType" android:fadingEdge="horizontal" android:layout_width="0.0dp" android:layout_height="wrap_content" android:singleLine="true" android:layout_weight="2.0" android:layout_marginStart="8.0dp" />
+            </TableRow>
+            <TableRow android:layout_width="match_parent" android:layout_height="wrap_content">
+                <TextView android:textAppearance="?android:textAppearanceSmall" android:textColor="@android:color/primary_text_dark" android:ellipsize="marquee" android:id="@id/textEmuCoreTitle" android:fadingEdge="horizontal" android:layout_width="0.0dp" android:layout_height="wrap_content" android:text="@string/text_cores" android:singleLine="true" android:layout_weight="1.0" />
+                <TextView android:textAppearance="?android:textAppearanceSmall" android:ellipsize="marquee" android:id="@id/textEmuCore" android:fadingEdge="horizontal" android:layout_width="0.0dp" android:layout_height="wrap_content" android:singleLine="true" android:layout_weight="2.0" android:layout_marginStart="8.0dp" />
+            </TableRow>
+            <TableRow android:layout_width="match_parent" android:layout_height="wrap_content">
+                <TextView android:textAppearance="?android:textAppearanceSmall" android:textColor="@android:color/primary_text_dark" android:ellipsize="marquee" android:id="@id/textRomSizeTitle" android:fadingEdge="horizontal" android:layout_width="0.0dp" android:layout_height="wrap_content" android:text="@string/text_romSize" android:singleLine="true" android:layout_weight="1.0" />
+                <TextView android:textAppearance="?android:textAppearanceSmall" android:ellipsize="marquee" android:id="@id/textRomSize" android:fadingEdge="horizontal" android:layout_width="0.0dp" android:layout_height="wrap_content" android:singleLine="true" android:layout_weight="2.0" android:layout_marginStart="8.0dp" />
+            </TableRow>
+        </LinearLayout>
+        <View android:background="?android:listDivider" android:layout_width="match_parent" android:layout_height="2.0dp" android:layout_marginTop="5.0dp" android:layout_marginBottom="5.0dp" />
+        <TableRow android:layout_width="match_parent" android:layout_height="wrap_content">
+            <ImageView android:gravity="center" android:id="@id/imageRomTitleArt" android:layout_width="0.0dp" android:layout_height="wrap_content" android:layout_margin="5.0dp" android:scaleType="fitCenter" android:adjustViewBounds="true" android:layout_weight="1.0" />
+            <ImageView android:gravity="center" android:id="@id/imageRomSnapArt" android:layout_width="0.0dp" android:layout_height="wrap_content" android:layout_margin="5.0dp" android:scaleType="fitCenter" android:adjustViewBounds="true" android:layout_weight="1.0" />
+        </TableRow>
+        <TextView android:textAppearance="?android:textAppearanceSmall" android:id="@id/textRomDetail" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_margin="8.0dp" android:text="" />
+        <View android:background="?android:listDivider" android:layout_width="match_parent" android:layout_height="2.0dp" android:layout_marginTop="5.0dp" android:layout_marginBottom="5.0dp" />
+        <TextView android:textAppearance="?android:textAppearanceSmall" android:id="@id/textRomPaths" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_margin="8.0dp" android:text="" />
+    </LinearLayout>
+</ScrollView>

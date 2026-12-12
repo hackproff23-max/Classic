@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<menu
+  xmlns:android="http://schemas.android.com/apk/res/android">
+    <item android:icon="@drawable/ic_playlist_add" android:enabled="true" android:id="@id/action_add" android:title="@string/scanRoms_buttonScan_title" />
+    <item android:icon="@drawable/ic_extension" android:enabled="true" android:id="@id/action_plugins" android:title="@string/menuItem_plugins" />
+    <item android:icon="@drawable/ic_core_bind" android:enabled="true" android:id="@id/action_core_bind" android:title="@string/action_defaultCore" />
+    <item android:icon="@drawable/ic_settings" android:enabled="true" android:id="@id/action_app_settings" android:title="@string/menuItem_settings" />
+    <item android:icon="@drawable/ic_more_vert" android:enabled="true" android:id="@id/action_menu_more" android:title="@string/menuItem_more" />
+</menu>

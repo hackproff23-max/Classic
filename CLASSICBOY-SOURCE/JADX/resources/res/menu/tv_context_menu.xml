@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="utf-8"?>
+<menu xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto">
+    <item
+        android:icon="@drawable/ic_search"
+        android:id="@+id/action_search_list"
+        android:title="@string/action_search"/>
+    <item
+        android:icon="@drawable/ic_delete"
+        android:id="@+id/action_remove"
+        android:title="@string/action_removeRoms"/>
+    <item
+        android:icon="@drawable/ic_sort_by_alpha"
+        android:id="@+id/action_sort"
+        android:title="@string/action_sortRoms"/>
+    <item
+        android:icon="@drawable/ic_filter_list"
+        android:id="@+id/action_filter"
+        android:title="@string/action_filterRoms"/>
+    <item
+        android:icon="@drawable/ic_playlist_export"
+        android:id="@+id/action_export_list"
+        android:title="@string/action_exportList"/>
+    <item
+        android:icon="@drawable/ic_playlist_import"
+        android:id="@+id/action_import_list"
+        android:title="@string/action_importList"/>
+    <item
+        android:icon="@drawable/ic_lock_open"
+        android:id="@+id/action_purchase"
+        android:title="@string/menuItem_buy"/>
+    <item
+        android:icon="@drawable/ic_undo"
+        android:id="@+id/action_listReset"
+        android:title="@string/text_reset"/>
+    <item
+        android:icon="@drawable/ic_help"
+        android:id="@+id/nav_help"
+        android:title="@string/actionHelp_title"/>
+    <item
+        android:icon="@drawable/ic_about"
+        android:id="@+id/nav_about"
+        android:title="@string/actionAbout_title"/>
+</menu>

@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout android:orientation="vertical" android:id="@id/LinearLayout01" android:layout_width="match_parent" android:layout_height="match_parent"
+  xmlns:android="http://schemas.android.com/apk/res/android">
+    <ScrollView android:id="@id/ScrollView01" android:layout_width="match_parent" android:layout_height="0.0dp" android:layout_weight="1.0">
+        <TextView android:typeface="monospace" android:id="@id/TextView01" android:padding="16.0dp" android:layout_width="match_parent" android:layout_height="wrap_content" />
+    </ScrollView>
+    <Button android:id="@id/ButtonExport" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="@string/controllerDebug_buttonExport" android:onClick="onButtonExportClick" style="@style/Widget.AppCompat.Button.Borderless.Colored" />
+</LinearLayout>
