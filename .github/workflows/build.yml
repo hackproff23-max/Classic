@@ -33,8 +33,7 @@ jobs:
         run: |
           BT=$(ls -d $ANDROID_HOME/build-tools/* | sort -V | tail -1)
           $BT/zipalign -f -p 4 unsigned.apk aligned.apk
-          keytool -genkeypair -keystore ks.jks -storepass android -keypass android -alias key -keyalg RSA -keysize 2048 -validity 10000 -dname "CN=ClassicBoy"
-          $BT/apksigner sign --ks ks.jks --ks-pass pass:android --key-pass pass:android --out ClassicBoy.apk aligned.apk
+          $BT/apksigner sign --ks classic.jks --ks-pass pass:android --key-pass pass:android --out ClassicBoy.apk aligned.apk
 
       - uses: actions/upload-artifact@v4
         with:

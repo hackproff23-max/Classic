@@ -1429,7 +1429,7 @@ Please make sure all files of this game are selected and imported successfully."
     <string name="gameDataImport_title">Import game data</string>
     <string name="gameDataStateCompress_summary">Save storage space but increase saving/loading time</string>
     <string name="gameDataStateCompress_title">Compress game state files</string>
-    <string name="gameDataStoragePriority_default">external</string>
+    <string name="gameDataStoragePriority_default">internal</string>
     <string name="gameDataStoragePriority_entryExternal">External storage (if exists)</string>
     <string name="gameDataStoragePriority_entryInternal">Internal storage</string>
     <string name="gameDataStoragePriority_title">Game data location</string>

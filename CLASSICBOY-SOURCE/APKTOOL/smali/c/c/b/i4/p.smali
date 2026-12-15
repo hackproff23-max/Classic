@@ -328,7 +328,7 @@
 
     const-string v0, "gameDataLocation"
 
-    const-string v1, "external"
+    const-string v1, "internal"
 
     invoke-interface {p2, v0, v1}, Landroid/content/SharedPreferences;->getString(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
 
