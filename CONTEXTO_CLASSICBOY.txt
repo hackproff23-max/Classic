@@ -105,7 +105,7 @@ Arquivo do shader (nesta etapa):
 ESTADO ATUAL (atualizado em 2026-12-12)
 ---------------------------------------
 Etapa A: o shim FUNCIONA tecnicamente, mas o efeito do shader ainda nao
-e visivel. Ultima validacao em aparelho (log /storage/emulated/0/
+foi confirmado visualmente. Ultima validacao em aparelho (log /storage/emulated/0/
 ClassicBoy/cbshader.log, jogo de GBA 240x160):
   - "cbshader iniciado"            -> lib carregou
   - "GOT patch: 9 entradas"        -> as 9 funcoes GL foram interceptadas
@@ -134,6 +134,62 @@ CORRECAO EM TESTE (enviada, nao validada):
   da tela (GameOverlay.getDimension()) e ajustar tambem o setFixedSize do
   onCreate se necessario. Atencao: N64 tambem passa por U0? (a verificar)
   e superficie maior custa desempenho.
+
+RESULTADO DO TESTE DA SUPERFICIE 3x (2026-12-12, GBA):
+  A superficie ficou 720x480, mas o jogo apareceu pequeno (240x160) no
+  canto inferior esquerdo da superficie, resto preto. Confirma que o
+  nativo chama glViewport(0,0,largura_do_frame,altura_do_frame) sem olhar
+  o tamanho real da superficie.
+  CORRECAO EM TESTE (cbshader.c): hook de glViewport consulta o tamanho
+  da superficie EGL (eglQuerySurface) e, se o viewport comeca em (0,0) e
+  e menor que a superficie, estica para a superficie inteira. Log:
+  "viewport WxH ajustado para superficie WxH". Esperado: jogo preenchendo
+  a area e OutputSize=720x480 no shader.
+
+
+PROBLEMA DOS SAVES / "CONTINUAR" (2026-12-15)
+---------------------------------------------
+Relato do usuario: os saves nao carregam e, se o save do "continuar"
+nao e encontrado, o emulador inteiro bugga (nenhum jogo/nucleo abre).
+Ainda NAO ha log do app para esse erro; o que foi encontrado no codigo:
+  1) Raiz dos dados do jogo (saves, cores) = c.c.b.i4.b.y(context):
+       pref "gameDataLocation" (padrao "external")
+       external -> /storage/emulated/0/Android/data/<pkg>/cores
+       internal -> /data/data/<pkg>/cores   (opcao "Armazenamento interno")
+     Saves do continuar: <raiz>/<core>/saves/auto/<nome>.sta
+  2) O workflow gerava uma chave NOVA a cada build. Chave diferente =
+     Android nao atualiza por cima: precisa desinstalar, e isso APAGA os
+     dados do app (inclusive os saves e os cores extraidos). Provavel
+     causa real de "perdeu os saves" apos cada build novo.
+CORRECOES ENVIADAS (nao validadas):
+  - Padrao do local dos dados passou de "external" para "internal":
+      smali/c/c/b/i4/b.smali, smali/c/c/b/i4/p.smali, smali/c/c/b/q3.smali
+      (const-string "external" -> "internal" no getString de gameDataLocation)
+      res/values/strings.xml (gameDataStoragePriority_default = internal)
+    Vale para instalacao nova; quem ja tem a pref gravada mantem o valor.
+  - Assinatura FIXA: classic.jks na raiz do repo (senha android, alias key)
+    e build.yml passou a usar essa chave. A 1a instalacao com essa chave
+    ainda exige desinstalar a versao antiga UMA vez; depois disso as
+    atualizacoes entram por cima e mantem os dados.
+  Atencao: dados em /data/data tambem somem ao desinstalar. Se quiser
+  saves que sobrevivam a desinstalacao, o caminho e a pasta publica
+  /storage/emulated/0/classicboy (AppScopedStorageEnabled=false em
+  assets/AppConfig.cfg) - NAO aplicado, so se o usuario pedir.
+
+REVERSAO DO PADRAO "INTERNAL" (2026-12-15)
+------------------------------------------
+Apos instalar o APK com padrao "internal" + chave fixa (APK confirmado
+como novo, shader.glsl removido para isolar): TELA PRETA em qualquer
+jogo/nucleo e, ao tentar sair do jogo, o app fecha sozinho.
+Hipotese: no splash o app verifica/instala os nucleos (c/c/b/k4/a.java:
+"verify fail: res=..., core=...", e c/c/b/c4/c.java) em pastas derivadas
+da raiz y(context). Com a raiz em /data/data/<pkg>/cores os nucleos nao
+foram instalados/encontrados, entao nenhum jogo roda.
+Acao: padrao revertido para "external" (b.smali, p.smali, q3.smali e
+strings.xml voltam ao original). A chave fixa (classic.jks) FICA: ela
+mantem os dados entre atualizacoes. Falta confirmar que isso volta ao
+normal. Se ainda houver tela preta, suspeitar do shim (cbshader.c hook
+de glViewport) e pedir cbshader.log.
 
 NOTA: o logcat do Termux NAO le logs de outros apps (sem root). Por isso o
 shim grava log em arquivo. Ler com:
